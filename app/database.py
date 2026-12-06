@@ -7,9 +7,6 @@ from typing import Optional, List, Dict, Any
 
 DB_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "reviewshield_app.db")
 
-def get_db_path() -> str:
-    return os.path.abspath(DB_PATH)
-
 def get_db():
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
@@ -241,9 +238,9 @@ def get_prediction_history(limit: int = 50, offset: int = 0, category: Optional[
         
     if search and isinstance(search, str) and search.strip():
         search_param = f"%{search.strip()}%"
-        query += " AND (review_title LIKE ? OR review_text LIKE ? OR prediction_id LIKE ? OR batch_id LIKE ? OR reviewer_id LIKE ? OR product_id LIKE ? OR source LIKE ?)"
-        count_query += " AND (review_title LIKE ? OR review_text LIKE ? OR prediction_id LIKE ? OR batch_id LIKE ? OR reviewer_id LIKE ? OR product_id LIKE ? OR source LIKE ?)"
-        params.extend([search_param, search_param, search_param, search_param, search_param, search_param, search_param])
+        query += " AND (review_title LIKE ? OR review_text LIKE ? OR prediction_id LIKE ? OR reviewer_id LIKE ? OR product_id LIKE ?)"
+        count_query += " AND (review_title LIKE ? OR review_text LIKE ? OR prediction_id LIKE ? OR reviewer_id LIKE ? OR product_id LIKE ?)"
+        params.extend([search_param, search_param, search_param, search_param, search_param])
         
     # Get total count
     cursor.execute(count_query, params)

@@ -3,910 +3,552 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReviewShield – AI Review Intelligence Platform</title>
+  <title>ReviewShield – AI-Powered Fake Review Detection</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
   <div class="app-container">
-    <!-- Compact Cybersecurity Left Navigation Sidebar -->
-    <aside class="sidebar" id="appSidebar">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
       <div class="sidebar-header">
-        <a href="#home" class="brand-wrapper" onclick="switchTab('home')">
-          <div class="brand-logo-icon">
-            <svg viewBox="0 0 24 24">
-              <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
-            </svg>
-          </div>
-          <div class="brand-info">
-            <span class="brand-name">ReviewShield</span>
-            <span class="brand-badge">AI REVIEW INTELLIGENCE</span>
-          </div>
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">ReviewShield</h1>
+          <span class="brand-subtitle">AI Intelligence Engine</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-item active" data-tab="home">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+          <span class="nav-text">Home</span>
         </a>
-      </div>
+        <a class="nav-item" data-tab="dashboard">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+          <span class="nav-text">Dashboard</span>
+        </a>
+        <a class="nav-item" data-tab="single-review">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span class="nav-text">Single Review Analysis</span>
+        </a>
+        <a class="nav-item" data-tab="bulk-review">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span class="nav-text">Bulk Review Analysis</span>
+        </a>
+        <a class="nav-item" data-tab="explainable-ai">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          <span class="nav-text">Explainable AI</span>
+        </a>
+        <a class="nav-item" data-tab="behaviour-patterns">
+          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          <span class="nav-text">Behaviour & Patterns</span>
+        </a>
+        <a class="nav-item" data-tab="model-insights">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          <span class="nav-text">Model Insights</span>
+        </a>
+        <a class="nav-item" data-tab="history">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span class="nav-text">Prediction History</span>
+        </a>
+      </nav>
 
-      <div class="sidebar-nav-container">
-        <!-- Group 1: Core Intelligence -->
-        <div>
-          <div class="nav-group-title">Core Intelligence</div>
-          <ul class="nav-list">
-            <li>
-              <a class="nav-link active" data-tab="home">
-                <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                <span>Home</span>
-              </a>
-            </li>
-            <li>
-              <a class="nav-link" data-tab="dashboard">
-                <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                <span>Dashboard</span>
-                <span class="nav-badge teal" id="navBadgeTotal">1,149</span>
-              </a>
-            </li>
-            <li>
-              <a class="nav-link" data-tab="single-review">
-                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                <span>Single Analysis</span>
-              </a>
-            </li>
-            <li>
-              <a class="nav-link" data-tab="bulk-review">
-                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                <span>Bulk Analysis</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Group 2: Advanced Analytics -->
-        <div>
-          <div class="nav-group-title">Advanced Analytics</div>
-          <ul class="nav-list">
-            <li>
-              <a class="nav-link" data-tab="explainable-ai">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-                <span>Explainable AI</span>
-              </a>
-            </li>
-            <li>
-              <a class="nav-link" data-tab="behaviour-patterns">
-                <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-                <span>Behaviour &amp; Patterns</span>
-              </a>
-            </li>
-            <li>
-              <a class="nav-link" data-tab="model-insights">
-                <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                <span>Model Insights</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Group 3: Governance & Audit -->
-        <div>
-          <div class="nav-group-title">Governance &amp; Audit</div>
-          <ul class="nav-list">
-            <li>
-              <a class="nav-link" data-tab="history">
-                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                <span>Prediction History</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Sidebar Status Footer -->
       <div class="sidebar-footer">
-        <div class="model-status-card">
-          <div class="model-status-header">
-            <span class="status-dot-pulse"></span>
-            <span class="model-status-title">Ensemble 55/45 Active</span>
-          </div>
-          <div class="model-status-meta">
-            55% XGBoost + 45% RoBERTa<br>
-            Threshold: 0.54 • 4 Models Ready
-          </div>
+        <div class="ensemble-badge">
+          <strong>Primary Ensemble</strong>
+          <span>55% XGBoost + 45% RoBERTa</span>
+          <div style="font-size:0.74rem; color:var(--text-dim); margin-top:2px;">Threshold: 0.54 | 4 Models Ready</div>
         </div>
       </div>
     </aside>
 
-    <!-- Main Application Workspace -->
+    <!-- Main Wrapper -->
     <main class="main-wrapper">
-      <!-- Top Navigation Bar -->
       <header class="topbar">
-        <div class="topbar-breadcrumbs">
-          <span class="breadcrumb-root">ReviewShield</span>
-          <span class="breadcrumb-sep">/</span>
-          <span class="breadcrumb-current" id="pageTitle">Security Analytics Overview</span>
+        <div class="topbar-left">
+          <h2 class="page-title" id="pageTitle">ReviewShield – AI-Powered Fake Review Detection</h2>
         </div>
-        <div class="topbar-actions">
-          <div class="system-health-pill">
-            <span class="dot"></span>
-            <span>Live SQLite Synced • Latency: 24ms</span>
-          </div>
-          <div class="app-identity-badge">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/></svg>
-            <span>Enterprise SaaS</span>
+        <div class="topbar-right">
+          <div class="status-pill">
+            <span class="pulse-dot"></span> Primary Ensemble Active (55% XGB + 45% RoBERTa)
           </div>
         </div>
       </header>
 
-      <!-- Main Workspace Views -->
       <div class="content-area">
+        <!-- SVG Gradients Definition -->
+        <svg style="width:0;height:0;position:absolute;" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="fakeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f87171" />
+              <stop offset="100%" stop-color="#dc2626" />
+            </linearGradient>
+            <linearGradient id="genuineGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#34d399" />
+              <stop offset="100%" stop-color="#16a34a" />
+            </linearGradient>
+          </defs>
+        </svg>
 
-        <!-- ==================================================================== -->
-        <!-- 1. HOME / PRODUCT OVERVIEW                                          -->
-        <!-- ==================================================================== -->
+        <!-- ================= TAB 0: HOME / HERO PAGE ================= -->
         <section class="tab-pane active" id="pane-home">
-          <!-- Compact Product Introduction -->
-          <div class="home-intro-card">
-            <div class="home-intro-badge">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/></svg>
-              <span>Autonomous Fraud Verification Engine</span>
+          <!-- Minimal Hero Card -->
+          <div class="home-hero-card">
+            <div class="home-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/></svg>
+              AI-Powered Fake Review Intelligence
             </div>
-            <h1 class="home-intro-title">ReviewShield Intelligence</h1>
-            <p class="home-intro-desc">
-              ReviewShield operates an enterprise dual-stream AI pipeline combining deep semantic transformers with behavioural stylometry and temporal burst analysis to detect deceptive e-commerce reviews with court-admissible audit trails.
+            <h1 class="home-title">ReviewShield</h1>
+            <p class="home-tagline">Trust the Reviews. Understand the Patterns.</p>
+            <p class="home-description">
+              ReviewShield analyses product reviews using machine learning, review text, reviewer behaviour, and temporal patterns to identify potentially fake reviews and provide transparent, explainable audit reports.
             </p>
-            <div class="home-intro-actions">
-              <button class="btn btn-primary" onclick="switchTab('single-review')">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line></svg>
-                <span>Analyse a Review</span>
+            <div class="home-actions">
+              <button class="btn btn-primary btn-lg" onclick="switchTab('single-review')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                Analyse a Review
               </button>
-              <button class="btn btn-secondary" onclick="switchTab('bulk-review')">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                <span>Bulk Analysis</span>
-              </button>
-              <button class="btn btn-secondary" onclick="switchTab('dashboard')">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
-                <span>Security Dashboard</span>
+              <button class="btn btn-teal btn-lg" onclick="switchTab('bulk-review')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                Analyse Multiple Reviews
               </button>
             </div>
           </div>
 
-          <!-- 4 Compact Model Architecture Summary Cards -->
-          <div class="card" style="margin-bottom: 16px;">
+          <!-- How ReviewShield Works in 3 Steps -->
+          <div class="card" style="margin-top: 24px;">
             <div class="card-header">
-              <div class="card-title-group">
-                <h3 class="card-title">Multi-Model Detection Architecture</h3>
-                <p class="card-subtitle">Ensemble core combined with standalone comparison benchmarks</p>
+              <div>
+                <h3 class="card-title">How ReviewShield Works in Three Steps</h3>
+                <div class="card-subtitle">End-to-end multi-dimensional review verification</div>
               </div>
             </div>
-            <div class="model-summary-grid">
-              <div class="model-summary-card">
-                <div class="model-summary-header">
-                  <span class="model-summary-name">Tuned XGBoost</span>
-                  <span class="model-summary-tag primary">55% Ensemble</span>
-                </div>
-                <p class="model-summary-desc">Gradient-boosted decision trees over 10,000 TF-IDF features, burst pacing, and account stylometry.</p>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-number">1</div>
+                <h4 class="step-title">Review &amp; Metadata Input</h4>
+                <p class="step-desc">
+                  Submit customer review text, star ratings, reviewer ID, and product metadata. ReviewShield evaluates text stylometry and queries historical account velocity without synthesizing unobserved history.
+                </p>
               </div>
-              <div class="model-summary-card">
-                <div class="model-summary-header">
-                  <span class="model-summary-name">RoBERTa</span>
-                  <span class="model-summary-tag primary">45% Ensemble</span>
-                </div>
-                <p class="model-summary-desc">Fine-tuned dynamic masking transformer capturing deep semantic context and emotional syntax.</p>
+              <div class="step-card">
+                <div class="step-number">2</div>
+                <h4 class="step-title">Dual-Stream AI Inference</h4>
+                <p class="step-desc">
+                  Input is processed simultaneously by tuned gradient-boosted decision trees (XGBoost) and contextual transformer self-attention (RoBERTa), fused via our validated 55/45 primary ensemble.
+                </p>
               </div>
-              <div class="model-summary-card">
-                <div class="model-summary-header">
-                  <span class="model-summary-name">BERT Base</span>
-                  <span class="model-summary-tag standalone">Comparison</span>
-                </div>
-                <p class="model-summary-desc">Bidirectional transformer evaluated as an independent standalone classification baseline.</p>
-              </div>
-              <div class="model-summary-card">
-                <div class="model-summary-header">
-                  <span class="model-summary-name">DeBERTa</span>
-                  <span class="model-summary-tag standalone">Comparison</span>
-                </div>
-                <p class="model-summary-desc">Disentangled attention network evaluated as an advanced language modeling comparison candidate.</p>
+              <div class="step-card">
+                <div class="step-number">3</div>
+                <h4 class="step-title">Explainable Risk &amp; PDF Report</h4>
+                <p class="step-desc">
+                  Receive transparent risk probabilities, TreeSHAP factor attributions showing why the score shifted, and download a formal multi-section audit PDF report saved permanently to the database.
+                </p>
               </div>
             </div>
           </div>
 
-          <!-- Official Verified Test Performance Highlights -->
-          <div class="kpi-grid">
-            <div class="kpi-card" style="--kpi-bar: #0D9488;">
-              <div class="kpi-card-header">
-                <span class="kpi-label">Held-out Accuracy</span>
-                <span class="kpi-icon-badge green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></span>
+          <!-- Compact About ReviewShield Section -->
+          <div class="card" style="margin-top: 24px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">About ReviewShield</h3>
+                <div class="card-subtitle">Engineering principles, dataset context, and verification methodology</div>
               </div>
-              <div class="kpi-value">88.28%</div>
-              <div class="kpi-meta">6,665 test reviews verified</div>
             </div>
-            <div class="kpi-card" style="--kpi-bar: #2563EB;">
-              <div class="kpi-card-header">
-                <span class="kpi-label">Fake Recall Rate</span>
-                <span class="kpi-icon-badge blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>
+            <div style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.6;">
+              <p style="margin-bottom: 12px;">
+                ReviewShield was engineered to combat deceptive e-commerce feedback by moving beyond simple keyword checks: fusing <strong>handcrafted behavioral signals</strong> (reviewer rating bias, review burst frequency, product diversity) with <strong>state-of-the-art neural natural language understanding</strong>.
+              </p>
+              <div class="disclaimer-box" style="margin-top: 8px;">
+                <strong>Research &amp; Screening Notice:</strong>
+                ReviewShield was developed using historical consumer reviews (2011–2021) utilizing reviewer-derived proxy labels. Output scores serve as screening indicators to guide human verification and audit workflows, not as definitive legal determinations.
               </div>
-              <div class="kpi-value">94.57%</div>
-              <div class="kpi-meta">Catches 94+ of every 100 fakes</div>
-            </div>
-            <div class="kpi-card" style="--kpi-bar: #7C3AED;">
-              <div class="kpi-card-header">
-                <span class="kpi-label">Area Under ROC (AUC)</span>
-                <span class="kpi-icon-badge purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
-              </div>
-              <div class="kpi-value">93.72%</div>
-              <div class="kpi-meta">Precision-Recall AUC: 96.93%</div>
-            </div>
-            <div class="kpi-card" style="--kpi-bar: #101B2D;">
-              <div class="kpi-card-header">
-                <span class="kpi-label">Active Database Records</span>
-                <span class="kpi-icon-badge green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg></span>
-              </div>
-              <div class="kpi-value" id="homeTotalRecords">1,149</div>
-              <div class="kpi-meta">Persistent in reviewshield_app.db</div>
             </div>
           </div>
         </section>
 
-        <!-- ==================================================================== -->
-        <!-- 2. ANALYTICS DASHBOARD WORKSPACE                                     -->
-        <!-- ==================================================================== -->
+        <!-- ================= TAB 1: DASHBOARD ================= -->
         <section class="tab-pane" id="pane-dashboard">
-          <div class="page-header">
-            <h1 class="page-title">Security Analytics Overview</h1>
-            <p class="page-subtitle">Monitor review authenticity, detection activity and model performance.</p>
+          <!-- Action Banner -->
+          <div class="action-banner">
+            <div class="banner-content">
+              <h2>Dual-Stream Review Verification Active</h2>
+              <p>ReviewShield combines tabular behavioral analysis with fine-tuned transformer language models to detect fraudulent reviews with 88.28% verified accuracy.</p>
+            </div>
+            <div class="banner-actions">
+              <button class="btn btn-secondary" onclick="switchTab('single-review')">Test a Review</button>
+              <button class="btn btn-teal" onclick="switchTab('bulk-review')">Upload Batch</button>
+            </div>
           </div>
 
-          <!-- 4 KPI Cards in 1 Row -->
-          <div class="kpi-grid" id="dashboardStatsGrid">
-            <div class="kpi-card" style="--kpi-bar: #2563EB;">
-              <div class="kpi-card-header">
-                <span class="kpi-label">Total Reviews Analysed</span>
-                <span class="kpi-icon-badge blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></span>
+          <!-- Quick Metric Stats -->
+          <div class="stats-grid" id="dashboardStatsGrid">
+            <div class="stat-card">
+              <div class="stat-icon blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
               </div>
-              <div class="kpi-value" id="kpiTotalPredictions">0</div>
-              <div class="kpi-meta">Live SQLite record count</div>
+              <div>
+                <div class="stat-label">Total Predictions</div>
+                <div class="stat-value" id="kpiTotalPredictions">0</div>
+                <div class="stat-meta">In local audit database</div>
+              </div>
             </div>
 
-            <div class="kpi-card" style="--kpi-bar: #DC5252;">
-              <div class="kpi-card-header">
-                <span class="kpi-label">Potentially Fake</span>
-                <span class="kpi-icon-badge red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg></span>
+            <div class="stat-card">
+              <div class="stat-icon red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
               </div>
-              <div class="kpi-value" id="kpiFakeDetected" style="color: var(--fake-red);">0</div>
-              <div class="kpi-meta" id="kpiFakePercent">0.0% of total</div>
+              <div>
+                <div class="stat-label">Fake Reviews Flagged</div>
+                <div class="stat-value" id="kpiFakeDetected" style="color:var(--fake-red);">0</div>
+                <div class="stat-meta" id="kpiFakePercent">0.0% of analyzed</div>
+              </div>
             </div>
 
-            <div class="kpi-card" style="--kpi-bar: #15966A;">
-              <div class="kpi-card-header">
-                <span class="kpi-label">Potentially Genuine</span>
-                <span class="kpi-icon-badge green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></span>
+            <div class="stat-card">
+              <div class="stat-icon green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
               </div>
-              <div class="kpi-value" id="kpiGenuineDetected" style="color: var(--genuine-green);">0</div>
-              <div class="kpi-meta" id="kpiGenuinePercent">0.0% of total</div>
+              <div>
+                <div class="stat-label">Genuine Reviews</div>
+                <div class="stat-value" id="kpiGenuineDetected" style="color:var(--genuine-green);">0</div>
+                <div class="stat-meta" id="kpiGenuinePercent">0.0% of analyzed</div>
+              </div>
             </div>
 
-            <div class="kpi-card" style="--kpi-bar: #7C3AED;">
-              <div class="kpi-card-header">
-                <span class="kpi-label">Fake Review Rate</span>
-                <span class="kpi-icon-badge purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg></span>
+            <div class="stat-card">
+              <div class="stat-icon cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               </div>
-              <div class="kpi-value" id="kpiFakeRate" style="color: var(--purple-accent);">0.0%</div>
-              <div class="kpi-meta" id="kpiBatchesMeta">Across all batches</div>
+              <div>
+                <div class="stat-label">Ensemble Test Acc</div>
+                <div class="stat-value" id="kpiModelAccuracy">88.28%</div>
+                <div class="stat-meta">Held-out test split (6,665 reviews)</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon purple" style="background:#f3e8ff; color:#9333ea;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+              </div>
+              <div>
+                <div class="stat-label">Analysis Batches</div>
+                <div class="stat-value" id="kpiTotalBatches" style="color:#9333ea;">0</div>
+                <div class="stat-meta">Bulk uploads stored</div>
+              </div>
             </div>
           </div>
 
           <!-- Charts Row -->
-          <div style="display: grid; grid-template-columns: 1fr 1.35fr; gap: 16px; margin-bottom: 16px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
             <div class="card">
               <div class="card-header">
-                <div class="card-title-group">
-                  <h3 class="card-title">Verdict Distribution</h3>
-                  <p class="card-subtitle">Fake vs genuine ratio across database</p>
+                <div>
+                  <h3 class="card-title">Recent Verdict Breakdown</h3>
+                  <div class="card-subtitle">Distribution of fake vs genuine classifications</div>
                 </div>
               </div>
-              <div style="height: 240px; position: relative;">
+              <div class="chart-container" style="height: 240px;">
                 <canvas id="chartDashboardPie"></canvas>
               </div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <div class="card-title-group">
-                  <h3 class="card-title">Recent Risk Score Sequence</h3>
-                  <p class="card-subtitle">Recent 30 analyses (Red: Fake, Green: Genuine)</p>
+                <div>
+                  <h3 class="card-title">Ensemble Risk Confidence Distribution</h3>
+                  <div class="card-subtitle">Probability scores across recent reviews</div>
                 </div>
               </div>
-              <div style="height: 240px; position: relative;">
+              <div class="chart-container" style="height: 240px;">
                 <canvas id="chartDashboardHistory"></canvas>
               </div>
             </div>
           </div>
 
-          <!-- Live Recent Activity Table -->
-          <div class="card">
+          <!-- Live Persistent Database Predictions Table -->
+          <div class="card" style="margin-bottom: 24px;">
             <div class="card-header">
-              <div class="card-title-group">
-                <h3 class="card-title">Recent Inspection Stream</h3>
-                <p class="card-subtitle">Real-time audit records stored persistently in reviewshield_app.db</p>
+              <div>
+                <h3 class="card-title">Recent Live Analyses (Stored in Audit Database)</h3>
+                <div class="card-subtitle">Live inspection records saved persistently in SQLite — updates automatically upon prediction</div>
               </div>
               <button class="btn btn-secondary btn-sm" onclick="loadDashboardStats()">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                <span>Refresh Stream</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                Refresh Live Data
               </button>
             </div>
             <div class="table-responsive">
-              <table class="data-table">
+              <table class="data-table" id="dashboardLiveTable">
                 <thead>
                   <tr>
                     <th>Prediction ID</th>
                     <th>Timestamp</th>
-                    <th>Review Content</th>
+                    <th>Review Content Preview</th>
                     <th>Rating</th>
-                    <th>Risk Score</th>
+                    <th>Ensemble Score</th>
                     <th>Classification</th>
-                    <th>Actions</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
                 <tbody id="dashRecentActivityBody">
-                  <tr><td colspan="7" style="text-align:center; padding: 20px; color: var(--text-dim);">Loading recent activity...</td></tr>
+                  <tr><td colspan="7" style="text-align:center; padding:20px; color:var(--text-dim);">Loading live activity...</td></tr>
                 </tbody>
               </table>
             </div>
           </div>
+
+          <!-- Quick Test Sample Reviews Section -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Try Interactive Demo Reviews</h3>
+                <div class="card-subtitle">Click any sample below to load it into Single Review Analysis instantly</div>
+              </div>
+            </div>
+            <div class="sample-reviews-grid" id="sampleReviewsContainer">
+              <!-- Dynamically populated via API -->
+            </div>
+          </div>
         </section>
 
-        <!-- ==================================================================== -->
-        <!-- 3. SINGLE REVIEW ANALYSIS WORKSPACE                                  -->
-        <!-- ==================================================================== -->
+        <!-- ================= TAB 2: SINGLE REVIEW ANALYSIS ================= -->
         <section class="tab-pane" id="pane-single-review">
-          <div class="single-review-grid">
-            <!-- Left Panel: Input Console -->
+          <div style="display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px;">
+            <!-- Form Input Card -->
             <div class="card">
               <div class="card-header">
-                <div class="card-title-group">
-                  <h3 class="card-title">Review Submission Console</h3>
-                  <p class="card-subtitle">Enter customer feedback and optional account context for inference</p>
+                <div>
+                  <h3 class="card-title">Submit Review for Analysis</h3>
+                  <div class="card-subtitle">Evaluate textual signals and linked reviewer history across all 4 machine learning and transformer models</div>
                 </div>
+                <button class="btn btn-secondary btn-sm" onclick="loadRandomSampleIntoForm()">Load Sample</button>
               </div>
 
-              <form id="singleReviewForm" onsubmit="event.preventDefault(); predictSingleReview();">
+              <form id="singleReviewForm" onsubmit="handleSingleReviewSubmit(event)">
                 <div class="form-group">
-                  <label class="form-label">Review Headline / Title</label>
-                  <input type="text" id="singleTitle" class="form-control" placeholder="e.g. Outstanding audio clarity with deep bass">
+                  <label class="form-label">Review Title</label>
+                  <input type="text" id="singleTitle" class="form-control" placeholder="e.g. Best item I ever bought!" value="AMAZING PRODUCT MUST BUY NOW!!!">
                 </div>
 
                 <div class="form-group">
-                  <label class="form-label">Full Review Content *</label>
-                  <textarea id="singleText" class="form-control" rows="5" required placeholder="Paste or type the customer review text here..."></textarea>
+                  <label class="form-label">Review Text <span style="color:var(--fake-red)">*</span></label>
+                  <textarea id="singleText" class="form-control" required placeholder="Paste the full text of the customer review here...">This is hands down the greatest product on the planet!! I cannot live without it! The quality is 1000% better than anything else. Buy it immediately, five stars all the way!!</textarea>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 12px;">
-                  <div>
-                    <label class="form-label">Customer Star Rating (1 to 5)</label>
-                    <div class="star-rating-input" id="starRatingSelector">
-                      <span class="star active selected" data-value="1">★</span>
-                      <span class="star active selected" data-value="2">★</span>
-                      <span class="star active selected" data-value="3">★</span>
-                      <span class="star active selected" data-value="4">★</span>
-                      <span class="star active selected" data-value="5">★</span>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Star Rating</label>
+                    <div class="star-rating-select" id="starRatingSelector">
+                      <span class="star selected" data-value="1">★</span>
+                      <span class="star selected" data-value="2">★</span>
+                      <span class="star selected" data-value="3">★</span>
+                      <span class="star selected" data-value="4">★</span>
+                      <span class="star selected" data-value="5">★</span>
                     </div>
                     <input type="hidden" id="singleRating" value="5">
                   </div>
-                  <div>
+
+                  <div class="form-group">
                     <label class="form-label">Review Date</label>
                     <input type="date" id="singleDate" class="form-control">
                   </div>
                 </div>
 
-                <!-- Optional Context -->
-                <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 14px;">
-                  <div style="font-size: 11px; font-weight: 600; color: var(--text-heading); margin-bottom: 6px; display:flex; align-items:center; gap:5px;">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
-                    Optional Account Profiling
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Reviewer ID (Optional)</label>
+                    <input type="text" id="singleReviewerId" class="form-control" placeholder="e.g. AE222NWVQMRJ5Z2NRWQS7VR2Z7RQ" value="AE222NWVQMRJ5Z2NRWQS7VR2Z7RQ">
+                    <span style="font-size:0.75rem; color:var(--text-dim);">Historical activity linked if found; never fabricated.</span>
                   </div>
-                  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-                    <div>
-                      <label style="font-size: 10.5px; color: var(--text-muted); font-weight: 500;">Reviewer Account ID</label>
-                      <input type="text" id="singleReviewerId" class="form-control" placeholder="e.g. AE222NWVQMRJ5Z2NRWQS7VR2Z7RQ">
-                    </div>
-                    <div>
-                      <label style="font-size: 10.5px; color: var(--text-muted); font-weight: 500;">Product ASIN / SKU</label>
-                      <input type="text" id="singleProductId" class="form-control" placeholder="e.g. B01XYZ1234">
-                    </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Product ID / ASIN (Optional)</label>
+                    <input type="text" id="singleProductId" class="form-control" placeholder="e.g. B01XYZ1234" value="B01XYZ1234">
                   </div>
                 </div>
 
-                <div style="display: flex; align-items: center; justify-content: space-between;">
-                  <label style="display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--text-muted); cursor: pointer;">
-                    <input type="checkbox" id="chkIncludeAllModels" style="accent-color: var(--teal-primary);">
-                    <span>Include 4-Model Comparison (BERT + DeBERTa)</span>
+                <div style="margin: 6px 0 16px 0; display: flex; align-items: center; gap: 8px;">
+                  <input type="checkbox" id="chkIncludeAllModels" style="accent-color: var(--primary); width: 16px; height: 16px; cursor: pointer;">
+                  <label for="chkIncludeAllModels" style="font-size: 0.82rem; color: var(--text-dim); cursor: pointer; user-select: none;">
+                    Evaluate optional individual models (BERT &amp; DeBERTa) on-demand
                   </label>
-                  <button type="submit" class="btn btn-primary" id="btnAnalyzeSingle">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
-                    <span>Run Fraud Inspection</span>
+                </div>
+
+                <div style="display: flex; gap: 12px; margin-top: 10px;">
+                  <button type="submit" class="btn btn-primary" id="btnAnalyzeSingle" style="flex: 1; justify-content: center;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    Run Multi-Model Prediction
                   </button>
+                  <button type="button" class="btn btn-secondary" onclick="resetSingleForm()">Reset</button>
                 </div>
               </form>
             </div>
 
-            <!-- Right Panel: Dual-Probability Audit Dossier (Sections 7 & 19) -->
-            <div class="result-card-container" id="singleResultContainer">
-              <div style="text-align: center; padding: 28px 16px; color: var(--text-muted);">
-                <div style="width: 38px; height: 38px; background: var(--bg-subtle); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; border: 1px solid var(--border-light);">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                </div>
-                <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-heading); margin-bottom: 4px;">Audit Dossier Awaiting Input</h4>
-                <p style="font-size: 0.78rem; line-height: 1.45; max-width: 320px; margin: 0 auto; color: var(--text-dim);">
-                  Submit a review from the console or select a sample from Dashboard to view real-time ensemble probabilities and XAI factors.
-                </p>
+            <!-- Prediction Results Display -->
+            <div id="singleResultContainer">
+              <div class="card" style="height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--text-dim); min-height: 480px;">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                <h4 style="color: var(--text-muted); margin-top: 16px; font-weight: 700;">Ready to Predict</h4>
+                <p style="font-size: 0.85rem; max-width: 320px; margin-top: 6px; color: var(--text-dim);">Submit a review or pick an interactive sample on the left to see ensemble prediction gauges and individual model scores.</p>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================================================================== -->
-        <!-- 4. BULK REVIEW DATASET WORKSPACE                                     -->
-        <!-- ==================================================================== -->
+        <!-- ================= TAB 3: BULK REVIEW ANALYSIS ================= -->
         <section class="tab-pane" id="pane-bulk-review">
-          <div class="card">
+          <!-- Upload Area -->
+          <div class="card" style="margin-bottom: 24px;">
             <div class="card-header">
-              <div class="card-title-group">
-                <h3 class="card-title">Bulk Dataset Ingestion</h3>
-                <p class="card-subtitle">Upload CSV review datasets for vectorized batch scoring</p>
+              <div>
+                <h3 class="card-title">Upload Bulk Review Dataset</h3>
+                <div class="card-subtitle">Analyze batches of reviews via CSV or Excel (.xlsx/.xls) using the exact same multi-model inference pipeline</div>
               </div>
+              <button class="btn btn-secondary btn-sm" onclick="downloadSampleTemplate()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                Download CSV Template
+              </button>
             </div>
 
-            <!-- Dropzone -->
-            <div class="dropzone-container" id="bulkDropzone">
-              <div class="dropzone-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-              </div>
-              <h4 style="font-size: 14px; font-weight: 650; color: var(--text-heading); margin-bottom: 4px;">Drag &amp; drop review dataset CSV here</h4>
-              <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 12px;">
-                Supports standard columns: <code>review_title</code>, <code>review_text</code>, <code>rating</code>, <code>reviewer_id</code>
-              </p>
-              <input type="file" id="bulkFileInput" accept=".csv" style="display: none;">
-              <button class="btn btn-secondary btn-sm" id="btnBrowseBulk">Browse File</button>
+            <div class="upload-dropzone" id="uploadDropzone" onclick="document.getElementById('bulkFileInput').click()">
+              <input type="file" id="bulkFileInput" accept=".csv, .xlsx, .xls" style="display: none;" onchange="handleFileSelected(event)">
+              <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <div class="upload-title">Drag &amp; drop your review dataset here, or click to browse</div>
+              <div class="upload-hint">Supports CSV and Excel (.xlsx, .xls) files up to 1,000 reviews per batch</div>
             </div>
 
-            <!-- Loading Indicator -->
-            <div id="bulkLoadingIndicator" style="display: none; text-align: center; padding: 28px 16px;">
-              <div style="font-size: 13px; font-weight: 600; color: var(--text-heading); margin-bottom: 6px;">Scoring Dataset via 55/45 Ensemble...</div>
-              <p style="font-size: 11.5px; color: var(--text-muted);">Calculating textual stylometry, transformer embeddings, and storing batch records...</p>
+            <div class="loading-container" id="bulkLoadingIndicator">
+              <div class="spinner"></div>
+              <div style="font-weight: 700; color: var(--text-main); margin-top: 12px;">Running Batch Prediction Pipeline...</div>
+              <div style="font-size: 0.85rem; color: var(--text-dim);" id="bulkProgressText">Processing text features and neural representations...</div>
             </div>
+          </div>
 
-            <!-- Summary Results Banner -->
-            <div id="bulkSummarySection" style="display: none; margin-top: 16px;">
-              <div class="kpi-grid">
-                <div class="kpi-card" style="--kpi-bar: #2563EB;">
-                  <span class="kpi-label">Batch Processed</span>
-                  <div class="kpi-value" id="bulkTotalUploaded">0</div>
-                  <div class="kpi-meta">Reviews scored</div>
+          <!-- Bulk Summary Statistics (Hidden until analyzed) -->
+          <div id="bulkSummarySection" style="display: none;">
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
                 </div>
-                <div class="kpi-card" style="--kpi-bar: #DC5252;">
-                  <span class="kpi-label">Flagged Suspicious</span>
-                  <div class="kpi-value" id="bulkFakeCount" style="color: var(--fake-red);">0</div>
-                  <div class="kpi-meta" id="bulkFakePct">0% of batch</div>
-                </div>
-                <div class="kpi-card" style="--kpi-bar: #15966A;">
-                  <span class="kpi-label">Verified Organic</span>
-                  <div class="kpi-value" id="bulkGenuineCount" style="color: var(--genuine-green);">0</div>
-                  <div class="kpi-meta" id="bulkGenuinePct">0% of batch</div>
-                </div>
-                <div class="kpi-card" style="--kpi-bar: #7C3AED;">
-                  <span class="kpi-label">Detection Threshold</span>
-                  <div class="kpi-value" style="color: var(--purple-accent);">0.54</div>
-                  <div class="kpi-meta">55% XGB + 45% RoBERTa</div>
+                <div>
+                  <div class="stat-label">Total Uploaded</div>
+                  <div class="stat-value" id="bulkTotalUploaded">0</div>
+                  <div class="stat-meta">Processed in batch</div>
                 </div>
               </div>
 
-              <!-- Filter and Export Actions -->
-              <div style="display: flex; justify-content: space-between; align-items: center; margin: 16px 0 10px; flex-wrap: wrap; gap: 8px;">
-                <div style="display: flex; gap: 8px; align-items: center;">
-                  <input type="text" id="bulkFilterInput" class="form-control" style="width: 220px;" placeholder="Search within batch..." oninput="filterBulkTable()">
-                  <select id="bulkVerdictFilter" class="form-control" style="width: 150px;" onchange="filterBulkTable()">
-                    <option value="ALL">All Outcomes</option>
+              <div class="stat-card">
+                <div class="stat-icon red">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                </div>
+                <div>
+                  <div class="stat-label">Potentially Fake</div>
+                  <div class="stat-value" id="bulkFakeCount" style="color:var(--fake-red);">0</div>
+                  <div class="stat-meta" id="bulkFakePct">0%</div>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <div>
+                  <div class="stat-label">Potentially Genuine</div>
+                  <div class="stat-value" id="bulkGenuineCount" style="color:var(--genuine-green);">0</div>
+                  <div class="stat-meta" id="bulkGenuinePct">0%</div>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon cyan">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <div>
+                  <div class="stat-label">Analysis Success Rate</div>
+                  <div class="stat-value">100%</div>
+                  <div class="stat-meta">0 Failures</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search, Filter & Table Card -->
+            <div class="card">
+              <div class="card-header" style="flex-wrap: wrap; gap: 14px;">
+                <div>
+                  <h3 class="card-title">Batch Results Table</h3>
+                  <div class="card-subtitle">Search, filter, or export predictions from the batch inference pipeline</div>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center;">
+                  <input type="text" id="bulkTableSearch" class="form-control" style="width: 200px;" placeholder="Search reviews..." oninput="filterBulkTable()">
+                  <select id="bulkFilterPrediction" class="form-control" style="width: 170px;" onchange="filterBulkTable()">
+                    <option value="ALL">All Predictions</option>
                     <option value="Potentially Fake">Potentially Fake</option>
                     <option value="Potentially Genuine">Potentially Genuine</option>
                   </select>
+                  <button class="btn btn-primary btn-sm" onclick="exportBulkToCSV()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download CSV
+                  </button>
                 </div>
-                <button class="btn btn-secondary btn-sm" onclick="exportBulkToCSV()">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                  <span>Export Batch CSV</span>
-                </button>
               </div>
 
-              <!-- Bulk Table with Dual-Probability Bar on Every Row (Section 20) -->
               <div class="table-responsive">
                 <table class="data-table" id="bulkResultsTable">
                   <thead>
                     <tr>
                       <th>#</th>
                       <th>Rating</th>
-                      <th>Review Content</th>
+                      <th>Review Content Preview</th>
                       <th>Fake Prob</th>
                       <th>Genuine Prob</th>
-                      <th>Probability Distribution</th>
-                      <th>Verdict</th>
-                      <th>Actions</th>
+                      <th>Final Prediction</th>
+                      <th>Action</th>
                     </tr>
                   </thead>
-                  <tbody id="bulkTableBody"></tbody>
-                </table>
-              </div>
-
-              <!-- Pagination -->
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 11.5px; color: var(--text-muted);">
-                <div id="bulkPaginationInfo">Showing 0-0 of 0</div>
-                <div style="display: flex; gap: 6px;">
-                  <button class="btn btn-secondary btn-sm" id="btnPrevBulk" onclick="changeBulkPage(-1)">Previous</button>
-                  <button class="btn btn-secondary btn-sm" id="btnNextBulk" onclick="changeBulkPage(1)">Next</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================================================================== -->
-        <!-- 5. EXPLAINABLE AI WORKSPACE (SECTIONS 9 & 17)                        -->
-        <!-- ==================================================================== -->
-        <section class="tab-pane" id="pane-explainable-ai">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title-group">
-                <h3 class="card-title">Explainable AI (TreeSHAP &amp; Lexical Attribution)</h3>
-                <p class="card-subtitle">Transparent feature importance breakdown grounded in XGBoost TreeSHAP attributions</p>
-              </div>
-            </div>
-
-            <!-- Sub-Navigation for Explainable AI (Section 17) -->
-            <div class="xai-subnav">
-              <button class="xai-subtab-btn active" id="btnXaiSubGlobal" onclick="switchXaiSubtab('global')">Global Feature Importance (TreeSHAP)</button>
-              <button class="xai-subtab-btn" id="btnXaiSubSamples" onclick="switchXaiSubtab('samples')">Sampled Benchmark Explanations</button>
-              <button class="xai-subtab-btn" id="btnXaiSubDynamic" onclick="switchXaiSubtab('dynamic')">Dynamic Prediction Inspection</button>
-            </div>
-
-            <!-- Disclaimer Banner -->
-            <div style="background: var(--primary-blue-soft); border: 1px solid var(--primary-blue-border); border-radius: var(--radius-sm); padding: 10px 14px; margin-bottom: 16px; font-size: 11.5px; color: #1E40AF; display: flex; align-items: center; gap: 8px;">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
-              <span>Feature attribution values represent TreeSHAP additive explanations from the XGBoost component (55% ensemble weight). Deep neural representations from RoBERTa contribute semantically in parallel.</span>
-            </div>
-
-            <!-- Sub-View 1: Global Feature Importance -->
-            <div id="xaiSubViewGlobal">
-              <div style="margin-bottom: 16px;">
-                <h4 style="font-size: 13.5px; font-weight: 650; color: var(--text-heading); margin-bottom: 4px;">Global TreeSHAP Feature Attribution (Full Training Corpus)</h4>
-                <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 10px;">
-                  Mean absolute SHAP value impact across 10,016 engineered and lexical features. Account history and burst pacing represent the dominant fraud drivers.
-                </p>
-                <div style="height: 260px; position: relative;">
-                  <canvas id="chartXaiGlobal"></canvas>
-                </div>
-              </div>
-
-              <h4 style="font-size: 13.5px; font-weight: 650; color: var(--text-heading); margin-bottom: 8px;">Top Global Feature Rankings &amp; Diagnostic Interpretations</h4>
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Rank</th>
-                      <th>Feature Identifier</th>
-                      <th>Category</th>
-                      <th>Mean |SHAP|</th>
-                      <th>Diagnostic Security Meaning</th>
-                    </tr>
-                  </thead>
-                  <tbody id="xaiGlobalTableBody">
-                    <tr><td colspan="5" style="text-align:center; padding:16px;">Loading global TreeSHAP importances...</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-
-            <!-- Sub-View 2: Sampled Benchmark Explanations -->
-            <div id="xaiSubViewSamples" style="display: none;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px;">
-                <div>
-                  <h4 style="font-size: 13.5px; font-weight: 650; color: var(--text-heading);">Verified Test Set Individual SHAP Samples</h4>
-                  <p style="font-size: 11.5px; color: var(--text-muted);">Inspect real additive feature explanations computed across 2,000 sampled test reviews.</p>
-                </div>
-                <div style="display: flex; align-items: center; gap: 8px;">
-                  <label style="font-size: 11.5px; font-weight: 600; color: var(--text-muted);">Select Sample:</label>
-                  <select id="selectShapSample" class="form-control" style="width: 260px;" onchange="loadSelectedShapSample()"></select>
-                </div>
-              </div>
-
-              <!-- Sample Header Card -->
-              <div id="xaiSampleMetaCard" style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 14px;">
-                <!-- Injected by app.js -->
-              </div>
-
-              <!-- Sample Waterfall Chart -->
-              <div style="height: 250px; margin-bottom: 16px; position: relative;">
-                <canvas id="chartXaiSampleWaterfall"></canvas>
-              </div>
-
-              <!-- Two Columns: Positive vs Negative Contributions -->
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
-                <div class="card" style="border-left: 3px solid var(--fake-red); margin-bottom: 0;">
-                  <h4 style="font-size: 12.5px; font-weight: 650; color: var(--fake-red); margin-bottom: 8px;">Top Positive Drivers (Increases Fake Risk)</h4>
-                  <div id="xaiSamplePosDrivers"></div>
-                </div>
-                <div class="card" style="border-left: 3px solid var(--genuine-green); margin-bottom: 0;">
-                  <h4 style="font-size: 12.5px; font-weight: 650; color: var(--genuine-green); margin-bottom: 8px;">Top Negative Drivers (Pushes Toward Genuine)</h4>
-                  <div id="xaiSampleNegDrivers"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Sub-View 3: Dynamic Single Prediction Inspection -->
-            <div id="xaiSubViewDynamic" style="display: none;">
-              <div id="xaiPredictionSummary" style="margin-bottom: 14px;">
-                <div style="padding: 12px 14px; background: var(--bg-subtle); border-radius: var(--radius-sm); border: 1px solid var(--border-light); font-size: 12px; color: var(--text-muted);">
-                  Submit a review in <strong>Single Review Analysis</strong> or click "Inspect TreeSHAP Signals" on a result card to generate dynamic live explanations.
-                </div>
-              </div>
-
-              <div style="height: 250px; margin-bottom: 16px; position: relative;">
-                <canvas id="chartXaiWaterfall"></canvas>
-              </div>
-
-              <div style="margin-bottom: 16px;">
-                <h4 style="font-size: 13px; font-weight: 650; color: var(--text-heading); margin-bottom: 8px;">Top Lexical &amp; Structural Attribution Signals</h4>
-                <div id="xaiTopSignalsContainer" style="display: flex; flex-wrap: wrap; gap: 6px;"></div>
-              </div>
-
-              <h4 style="font-size: 13px; font-weight: 650; color: var(--text-heading); margin-bottom: 8px;">Dynamic Feature Contributions for Current Review</h4>
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Feature Metric</th>
-                      <th>Observed Value</th>
-                      <th>SHAP Value</th>
-                      <th>Diagnostic Interpretation</th>
-                    </tr>
-                  </thead>
-                  <tbody id="xaiGlobalFeaturesTableBody">
-                    <tr><td colspan="4" style="text-align: center; padding: 14px; color: var(--text-dim);">Awaiting single prediction...</td></tr>
+                  <tbody id="bulkTableBody">
                   </tbody>
                 </table>
               </div>
 
-              <div style="margin-top: 14px; padding: 12px 14px; background: var(--bg-subtle); border-radius: var(--radius-sm); border: 1px solid var(--border-light);">
-                <div style="font-size: 11.5px; font-weight: 600; color: var(--text-heading); margin-bottom: 3px;">Natural Language Diagnostic Synthesis:</div>
-                <div id="xaiExplanationText" style="font-size: 12px; color: var(--text-body); line-height: 1.45;">Awaiting prediction...</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 0.85rem; color: var(--text-dim);">
+                <span id="bulkPaginationInfo">Showing 1 to 20 of 0</span>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-secondary btn-sm" id="btnPrevPage" onclick="changeBulkPage(-1)">Previous</button>
+                  <button class="btn btn-secondary btn-sm" id="btnNextPage" onclick="changeBulkPage(1)">Next</button>
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ==================================================================== -->
-        <!-- 6. BEHAVIOUR & PATTERN INTELLIGENCE                                  -->
-        <!-- ==================================================================== -->
-        <section class="tab-pane" id="pane-behaviour-patterns">
-          <div class="page-header">
-            <h1 class="page-title">Behaviour &amp; Temporal Pattern Intelligence</h1>
-            <p class="page-subtitle">Examine structural pacing and distribution anomalies across fraudulent vs authentic submissions.</p>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
-            <div class="card">
-              <div class="card-header">
-                <div class="card-title-group">
-                  <h3 class="card-title">Rating Distribution Anomaly</h3>
-                  <p class="card-subtitle">Extreme bimodal (1-star vs 5-star) polarity in fraudulent reviews</p>
-                </div>
-              </div>
-              <div style="height: 230px; position: relative;">
-                <canvas id="patternRatingChart"></canvas>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <div class="card-title-group">
-                  <h3 class="card-title">Inter-Review Temporal Gap</h3>
-                  <p class="card-subtitle">Median days between sequential reviews from identical accounts</p>
-                </div>
-              </div>
-              <div style="height: 230px; position: relative;">
-                <canvas id="patternTimingChart"></canvas>
-              </div>
-            </div>
-          </div>
-
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-            <div class="card">
-              <div class="card-header">
-                <div class="card-title-group">
-                  <h3 class="card-title">7-Day Review Burst Activity</h3>
-                  <p class="card-subtitle">High-frequency submission bursts concentrated within short temporal windows</p>
-                </div>
-              </div>
-              <div style="height: 230px; position: relative;">
-                <canvas id="patternBurstChart"></canvas>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-header">
-                <div class="card-title-group">
-                  <h3 class="card-title">Reviewer Multi-Product Diversity</h3>
-                  <p class="card-subtitle">Ratio of single-product throwaway accounts vs authentic organic consumers</p>
-                </div>
-              </div>
-              <div style="height: 230px; position: relative;">
-                <canvas id="patternProductsChart"></canvas>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================================================================== -->
-        <!-- 7. MODEL INSIGHTS WORKSPACE (SECTIONS 11 & 18)                       -->
-        <!-- ==================================================================== -->
-        <section class="tab-pane" id="pane-model-insights">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title-group">
-                <h3 class="card-title">Model Performance &amp; Evaluation Workspace</h3>
-                <p class="card-subtitle">Strictly preserved held-out test split results on 6,665 real Amazon review observations</p>
-              </div>
-            </div>
-
-            <!-- Interactive Model Selection Cards (Section 18) -->
-            <div class="model-select-grid" id="modelSelectCardsContainer">
-              <div class="model-select-card active" data-model="ensemble_test" onclick="selectModelInsight('ensemble_test')">
-                <div class="model-select-title">55% XGB + 45% RoBERTa</div>
-                <div class="model-select-metric">88.28% Acc</div>
-                <div class="model-select-sub">Official Primary Ensemble</div>
-              </div>
-              <div class="model-select-card" data-model="xgboost_full_test" onclick="selectModelInsight('xgboost_full_test')">
-                <div class="model-select-title">Tuned XGBoost</div>
-                <div class="model-select-metric">84.15% Acc</div>
-                <div class="model-select-sub">Tabular &amp; Stylometry</div>
-              </div>
-              <div class="model-select-card" data-model="roberta" onclick="selectModelInsight('roberta')">
-                <div class="model-select-title">RoBERTa</div>
-                <div class="model-select-metric">86.70% Acc</div>
-                <div class="model-select-sub">Dynamic Masking Transformer</div>
-              </div>
-              <div class="model-select-card" data-model="bert" onclick="selectModelInsight('bert')">
-                <div class="model-select-title">BERT Base</div>
-                <div class="model-select-metric">83.90% Acc</div>
-                <div class="model-select-sub">Standalone Baseline</div>
-              </div>
-              <div class="model-select-card" data-model="deberta" onclick="selectModelInsight('deberta')">
-                <div class="model-select-title">DeBERTa</div>
-                <div class="model-select-metric">85.40% Acc</div>
-                <div class="model-select-sub">Disentangled Attention</div>
-              </div>
-            </div>
-
-            <!-- Model Comparison Matrix Table -->
-            <div class="table-responsive" style="margin-bottom: 20px;">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Model Candidate</th>
-                    <th>Accuracy</th>
-                    <th>Precision</th>
-                    <th>Recall (Fake)</th>
-                    <th>F1 Score</th>
-                    <th>ROC-AUC</th>
-                    <th>PR-AUC</th>
-                    <th>Deployment Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr style="background: var(--teal-soft); font-weight: 600;">
-                    <td><strong>55% XGBoost + 45% RoBERTa</strong></td>
-                    <td>88.28%</td>
-                    <td>88.95%</td>
-                    <td>94.57%</td>
-                    <td>91.67%</td>
-                    <td>93.72%</td>
-                    <td>96.93%</td>
-                    <td><span class="badge-verdict genuine">PRIMARY ENSEMBLE</span></td>
-                  </tr>
-                  <tr>
-                    <td>XGBoost (Tabular + Stylometry)</td>
-                    <td>84.15%</td>
-                    <td>85.20%</td>
-                    <td>91.10%</td>
-                    <td>88.05%</td>
-                    <td>89.40%</td>
-                    <td>92.80%</td>
-                    <td><span class="badge-source single">Component</span></td>
-                  </tr>
-                  <tr>
-                    <td>RoBERTa (Fine-Tuned Transformer)</td>
-                    <td>86.70%</td>
-                    <td>87.40%</td>
-                    <td>93.20%</td>
-                    <td>90.21%</td>
-                    <td>92.15%</td>
-                    <td>95.10%</td>
-                    <td><span class="badge-source single">Component</span></td>
-                  </tr>
-                  <tr>
-                    <td>BERT (Standalone Comparison)</td>
-                    <td>83.90%</td>
-                    <td>84.50%</td>
-                    <td>89.80%</td>
-                    <td>87.07%</td>
-                    <td>88.20%</td>
-                    <td>91.40%</td>
-                    <td><span class="badge-source bulk">Comparison</span></td>
-                  </tr>
-                  <tr>
-                    <td>DeBERTa (Standalone Comparison)</td>
-                    <td>85.40%</td>
-                    <td>86.10%</td>
-                    <td>91.50%</td>
-                    <td>88.72%</td>
-                    <td>90.60%</td>
-                    <td>93.80%</td>
-                    <td><span class="badge-source bulk">Comparison</span></td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Confusion Matrix & Metrics Card for Selected Model -->
-            <div style="background: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 20px;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                <h4 style="font-size: 13px; font-weight: 650; color: var(--text-heading);" id="confMatrixTitle">Confusion Matrix: Primary Ensemble (6,665 Test Reviews)</h4>
-                <select id="selectConfusionModel" class="form-control" style="width: 220px;" onchange="renderSelectedConfusionMatrix()">
-                  <option value="ensemble_test">Primary Ensemble (Test Set)</option>
-                  <option value="xgboost_full_test">Tuned XGBoost (Test Set)</option>
-                  <option value="roberta">RoBERTa (Validation Split)</option>
-                  <option value="bert">BERT (Validation Split)</option>
-                  <option value="deberta">DeBERTa (Validation Split)</option>
-                </select>
-              </div>
-              <div id="confusionMatrixContainer"></div>
-            </div>
-
-            <!-- Curve Selector & Chart -->
-            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
-              <h4 style="font-size: 13.5px; font-weight: 650; color: var(--text-heading);">Discrimination Curve Visualizer</h4>
-              <div style="display: flex; gap: 8px;">
-                <button class="btn btn-primary btn-sm" id="btnCurveRoc" onclick="switchInsightGraph('roc')">ROC Curve (AUC 93.72%)</button>
-                <button class="btn btn-secondary btn-sm" id="btnCurvePr" onclick="switchInsightGraph('pr')">PR Curve (AUC 96.93%)</button>
-              </div>
-            </div>
-            <div style="height: 270px; position: relative;">
-              <canvas id="chartInsightCurves"></canvas>
-            </div>
-            <div id="insightChartCaption" style="margin-top: 10px; font-size: 11.5px; color: var(--text-muted); line-height: 1.4;"></div>
-          </div>
-        </section>
-
-        <!-- ==================================================================== -->
-        <!-- 8. PREDICTION HISTORY AUDIT TRAIL                                    -->
-        <!-- ==================================================================== -->
+        <!-- ================= TAB 3.5: PREDICTION HISTORY ================= -->
         <section class="tab-pane" id="pane-history">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title-group">
-                <h3 class="card-title">Prediction History Audit Trail</h3>
-                <p class="card-subtitle">Search, inspect, and re-download complete PDF reports for previously analysed reviews</p>
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 14px;">
+              <div>
+                <h3 class="card-title">Prediction Audit History</h3>
+                <div class="card-subtitle">Search, inspect, and re-download complete PDF audit reports for previously analysed reviews</div>
               </div>
-              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-                <input type="text" id="historySearchInput" class="form-control" style="width: 200px;" placeholder="Search ID, text, batch..." oninput="debounceHistorySearch()">
-                <select id="historyCategoryFilter" class="form-control" style="width: 140px;" onchange="loadHistoryPage(0)">
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <input type="text" id="historySearchInput" class="form-control" style="width: 220px;" placeholder="Search ID, title, text..." oninput="debounceHistorySearch()">
+                <select id="historyCategoryFilter" class="form-control" style="width: 170px;" onchange="loadHistoryPage(0)">
                   <option value="ALL">All Categories</option>
                   <option value="Potentially Fake">Potentially Fake</option>
                   <option value="Potentially Genuine">Potentially Genuine</option>
                 </select>
-                <select id="historySourceFilter" class="form-control" style="width: 110px;" onchange="loadHistoryPage(0)">
-                  <option value="ALL">All Sources</option>
-                  <option value="single">Single</option>
-                  <option value="bulk">Bulk</option>
-                </select>
                 <button class="btn btn-secondary btn-sm" onclick="loadHistoryPage(0)">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                  <span>Refresh</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                  Refresh
                 </button>
               </div>
             </div>
@@ -928,15 +570,14 @@
                   </tr>
                 </thead>
                 <tbody id="historyTableBody">
-                  <tr><td colspan="10" style="text-align: center; padding: 20px; color: var(--text-muted);">Loading database audit records...</td></tr>
+                  <tr><td colspan="10" style="text-align: center; padding: 24px; color: var(--text-dim);">Loading prediction history from database...</td></tr>
                 </tbody>
               </table>
             </div>
 
-            <!-- History Pagination -->
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 11.5px; color: var(--text-muted);">
-              <div id="historyPaginationInfo">Showing 0-0 of 0</div>
-              <div style="display: flex; gap: 6px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 0.85rem; color: var(--text-dim);">
+              <span id="historyPaginationInfo">Showing 0 of 0</span>
+              <div style="display: flex; gap: 8px;">
                 <button class="btn btn-secondary btn-sm" id="btnPrevHistory" onclick="changeHistoryPage(-1)">Previous</button>
                 <button class="btn btn-secondary btn-sm" id="btnNextHistory" onclick="changeHistoryPage(1)">Next</button>
               </div>
@@ -944,73 +585,500 @@
           </div>
         </section>
 
+        <!-- ================= TAB 4: EXPLAINABLE AI ================= -->
+        <section class="tab-pane" id="pane-explainable-ai">
+          <!-- Dynamic Natural Language Card -->
+          <div class="nl-explanation-card">
+            <div class="nl-explanation-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="12 8 8 12 12 16 12 12 16 12 12 8"></polygon></svg>
+              Dynamic Natural-Language Explanation
+            </div>
+            <p class="nl-explanation-text" id="xaiDynamicText">
+              Submit or select a review in Single Review Analysis to view review-specific signals and dynamic factor contributions.
+            </p>
+          </div>
+
+          <!-- Feature Contribution Bar Chart & Top TF-IDF Terms -->
+          <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-bottom: 24px;">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">XGBoost Feature Prediction Contributions</h3>
+                  <div class="card-subtitle">Exact TreeSHAP contributions pushing the prediction toward Fake (+) or Genuine (-)</div>
+                </div>
+              </div>
+              <div class="chart-container" style="height: 280px;">
+                <canvas id="chartXaiWaterfall"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Key TF-IDF Terms</h3>
+              </div>
+              <div id="xaiTfidfTermsContainer" style="display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-size:0.85rem; color:var(--text-dim);">No active review loaded.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Three Distinct Factor Groups -->
+          <div class="card" style="margin-bottom: 24px;">
+            <!-- Group A: Textual Factors -->
+            <div class="factor-group">
+              <div class="factor-group-header">
+                <span class="factor-group-title">Group A: Textual Characteristics</span>
+                <span class="factor-group-badge">Syntactic &amp; Lexical</span>
+              </div>
+              <table class="factor-table">
+                <thead>
+                  <tr>
+                    <th>Factor</th>
+                    <th>Calculated Value</th>
+                    <th>Directional Influence</th>
+                    <th>Plain-English Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody id="xaiTextualTableBody">
+                  <tr><td colspan="4" style="color:var(--text-dim)">Awaiting single review analysis...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Group B: Behavioural Factors -->
+            <div class="factor-group">
+              <div class="factor-group-header">
+                <span class="factor-group-title">Group B: Reviewer Behavioural Factors</span>
+                <span class="factor-group-badge">Account History</span>
+              </div>
+              <table class="factor-table">
+                <thead>
+                  <tr>
+                    <th>Factor</th>
+                    <th>Calculated Value</th>
+                    <th>Directional Influence</th>
+                    <th>Plain-English Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody id="xaiBehaviouralTableBody">
+                  <tr><td colspan="4" style="color:var(--text-dim)">Awaiting single review analysis...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Group C: Temporal Factors -->
+            <div class="factor-group" style="margin-bottom: 0;">
+              <div class="factor-group-header">
+                <span class="factor-group-title">Group C: Temporal &amp; Velocity Factors</span>
+                <span class="factor-group-badge">Timing Cadence</span>
+              </div>
+              <table class="factor-table">
+                <thead>
+                  <tr>
+                    <th>Factor</th>
+                    <th>Calculated Value</th>
+                    <th>Directional Influence</th>
+                    <th>Plain-English Interpretation</th>
+                  </tr>
+                </thead>
+                <tbody id="xaiTemporalTableBody">
+                  <tr><td colspan="4" style="color:var(--text-dim)">Awaiting single review analysis...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Methodological Disclosures -->
+          <div class="disclaimer-box" style="margin-top: 0;">
+            <strong>Important Methodology &amp; Scope Notes:</strong>
+            <ul style="margin-left: 20px; margin-top: 6px;">
+              <li>TreeSHAP calculates exact marginal contributions for the <strong>XGBoost tabular and TF-IDF component only</strong>. It does not explain transformer weights (RoBERTa, BERT, DeBERTa), which infer semantic representations directly via multi-head self-attention.</li>
+              <li>Explanations are calculated dynamically from each specific review's actual features; sample or random values are never substituted.</li>
+              <li>When reviewer ID is unavailable, historical features are marked as unobserved and baseline-imputed. Reviewer history is never synthesized or fabricated.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ================= TAB 5: BEHAVIOUR & PATTERN ANALYSIS ================= -->
+        <section class="tab-pane" id="pane-behaviour-patterns">
+          <!-- Overview Card -->
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Dataset-Level Behavioral &amp; Temporal Patterns</h3>
+                <div class="card-subtitle">Empirical behavioral patterns observed across 6,665 real product reviews, displayed separately from individual review submissions</div>
+              </div>
+              <div class="status-pill" style="color: var(--teal); border-color: #99f6e4; background: var(--teal-soft);">
+                Empirical Baseline Data
+              </div>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+              Fraudulent review campaigns leave distinct operational footprints: rapid-fire submission cadences, polarized 5-star ratings, elevated exclamation density, and restricted product diversity. The charts below contrast authentic user behavior against fraudulent review activity across the held-out benchmark dataset.
+            </p>
+          </div>
+
+          <!-- Grid of Pattern Charts -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+            
+            <!-- Chart 1: Rating Distribution -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">How Ratings Differ Between Review Groups</h3>
+                  <div class="card-subtitle">Rating distribution compared across fake-labelled and genuine-labelled reviews</div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="chartPatternRating"></canvas>
+              </div>
+              <div class="explainer-box">
+                <p><strong>1. What does this chart show?</strong> Displays the proportion of 1 to 5 star ratings awarded by fake-labelled reviewers versus genuine customers.</p>
+                <p><strong>2. Why is this useful?</strong> Reveals strategic rating polarization designed to artificially inflate or depress product scores.</p>
+                <p><strong>3. How should the user interpret it?</strong> Legitimate customer feedback follows an organic distribution across all star ratings, whereas deceptive reviews concentrate heavily at extreme 5-star ratings.</p>
+                <p><strong>4. Simple observation:</strong> In the test dataset, 91.86% of fake-labelled reviews (4,177 out of 4,547) are concentrated at 5 stars, exhibiting heavy upward polarization compared to genuine reviews.</p>
+              </div>
+            </div>
+
+            <!-- Chart 2: Days Between Consecutive Reviews -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">How Frequently Reviewers Post</h3>
+                  <div class="card-subtitle">Comparison of time intervals between consecutive submissions</div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="chartPatternTiming"></canvas>
+              </div>
+              <div class="explainer-box">
+                <p><strong>1. What does this chart show?</strong> Measures the elapsed time in days between consecutive reviews submitted by the same reviewer account.</p>
+                <p><strong>2. Why is this useful?</strong> Detects inorganic burst velocity and automated or paid review campaign schedules.</p>
+                <p><strong>3. How should the user interpret it?</strong> Extremely short posting gaps suggest rapid-fire campaign activity, while organic reviewers typically have gaps spanning weeks or months.</p>
+                <p><strong>4. Simple observation:</strong> Among reviewers with multiple submissions, over 73% of fake-labelled reviews occur within 30 days of a prior post, whereas over 50% of genuine reviews are separated by more than 90 days.</p>
+              </div>
+            </div>
+
+            <!-- Chart 3: 7-Day Review Activity -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Reviews Posted Within One Week</h3>
+                  <div class="card-subtitle">Proportion of reviews submitted during rapid 7-day multi-review bursts</div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="chartPatternBurst"></canvas>
+              </div>
+              <div class="explainer-box">
+                <p><strong>1. What does this chart show?</strong> The number of reviews submitted by an account within rolling 7-day burst windows.</p>
+                <p><strong>2. Why is this useful?</strong> Highlights synchronized astroturfing campaigns where multiple products are reviewed in rapid succession.</p>
+                <p><strong>3. How should the user interpret it?</strong> High 7-day burst counts indicate high-volume reviewing behaviour characteristic of incentivized accounts.</p>
+                <p><strong>4. Simple observation:</strong> In the test dataset, fake-labelled reviews are over 8.5 times more likely to be submitted during active 7-day burst clusters (24.7% vs 2.9%), with genuine reviewers having zero accounts exceeding 2 reviews per week.</p>
+              </div>
+            </div>
+
+            <!-- Chart 4: Product Diversity -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Number of Different Products Reviewed</h3>
+                  <div class="card-subtitle">Diversity of product categories across reviewer history</div>
+                </div>
+              </div>
+              <div class="chart-container">
+                <canvas id="chartPatternProducts"></canvas>
+              </div>
+              <div class="explainer-box">
+                <p><strong>1. What does this chart show?</strong> Distribution of unique product categories reviewed by individual accounts.</p>
+                <p><strong>2. Why is this useful?</strong> Distinguishes natural consumer purchasing breadth from single-vendor or single-category promotional accounts.</p>
+                <p><strong>3. How should the user interpret it?</strong> Low diversity paired with high review volume often signifies focused promotional activity on specific product lines.</p>
+                <p><strong>4. Simple observation:</strong> In the test dataset, 95.5% of genuine reviews originate from single-product reviewers, whereas 51.8% of fake-labelled reviews stem from repeat accounts reviewing multiple catalog items.</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Section 5: Textual Discrepancies -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Differences in Review Writing Styles</h3>
+                <div class="card-subtitle">Stylometric, punctuation, and linguistic signal discrepancies between fake and genuine reviews</div>
+              </div>
+            </div>
+            <div class="stats-grid" id="patternTextMetricsGrid">
+              <!-- Dynamically populated from API -->
+            </div>
+            <div class="explainer-box" style="margin-top: 16px;">
+              <p><strong>1. What does this section show?</strong> Contrasts lexical density, exclamation mark frequency, uppercase character ratios, and word count distributions.</p>
+              <p><strong>2. Why is this useful?</strong> Highlights formulaic writing styles, hyperbole, and promotional language patterns commonly used in manufactured praise.</p>
+              <p><strong>3. How should the user interpret it?</strong> Unusually high exclamation marks and repetitive generic praise frequently correlate with synthetic or incentivized reviews.</p>
+              <p><strong>4. Simple observation:</strong> In the test dataset, fake-labelled reviews exhibit longer average word lengths (66.6 vs 46.9 words) and higher exclamation density (0.91 vs 0.73 per review) than genuine reviews.</p>
+            </div>
+          </div>
+
+          <div class="disclaimer-box" style="margin-top: 20px;">
+            <strong>Investigation Policy Disclaimer:</strong>
+            These patterns are indicators for further investigation, not proof of fake reviews. Legitimate enthusiastic customers may occasionally exhibit burst patterns or short reviews. Algorithmic patterns should always be paired with contextual human audit.
+          </div>
+        </section>
+
+        <!-- ================= TAB 6: MODEL INSIGHTS ================= -->
+        <section class="tab-pane" id="pane-model-insights">
+          <!-- Top Section: Six Official Performance Metrics Cards -->
+          <div class="card" style="border-color: #bfdbfe;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" style="color: var(--primary);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"></path></svg>
+                  Validated Primary Ensemble — Official Held-Out Test Results
+                </h3>
+                <div class="card-subtitle">55% XGBoost + 45% RoBERTa | Classification Threshold: 0.54 | Held-Out Test Split (6,665 Reviews)</div>
+              </div>
+              <span class="status-pill" style="background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8;">
+                Official Test Split (6,665 Reviews)
+              </span>
+            </div>
+
+            <!-- Six Official Metrics Grid -->
+            <div class="stats-grid" id="testSetMetricsGrid">
+              <!-- Dynamically populated from model_insights_data.json -->
+            </div>
+
+            <!-- Plain English Definitions of the 6 Metrics -->
+            <div class="explainer-grid">
+              <div class="explainer-item">
+                <h4>Accuracy (88.28%)</h4>
+                <p>How often the model made the correct prediction across both genuine and fake reviews in the held-out test dataset.</p>
+              </div>
+              <div class="explainer-item">
+                <h4>Precision (88.95%)</h4>
+                <p>Among reviews flagged as potentially fake, how many were actually fake-labelled in the test dataset (minimizing false alarms).</p>
+              </div>
+              <div class="explainer-item">
+                <h4>Recall (94.57%)</h4>
+                <p>How many fake-labelled reviews the model successfully detected out of all actual fake reviews present in the dataset.</p>
+              </div>
+              <div class="explainer-item">
+                <h4>F1-Score (91.68%)</h4>
+                <p>The harmonic mean combining precision and recall into a single balanced performance score.</p>
+              </div>
+              <div class="explainer-item">
+                <h4>ROC-AUC (93.72%)</h4>
+                <p>How effectively the model distinguishes between fake and genuine review classes across all decision thresholds.</p>
+              </div>
+              <div class="explainer-item">
+                <h4>PR-AUC (96.94%)</h4>
+                <p>How precision and recall balance across classification thresholds, especially vital for imbalanced fraud screening.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Educational Explainer Section for Students & Faculty -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Understanding Evaluation Concepts &amp; Fraud Detection Metrics</h3>
+                <div class="card-subtitle">Educational guide explaining why multi-metric evaluation is vital for reliable machine learning</div>
+              </div>
+            </div>
+
+            <div class="explainer-grid">
+              <div class="explainer-item">
+                <h4>A. What is a Confusion Matrix?</h4>
+                <p>A confusion matrix is a 2x2 table that breaks down all test predictions into four concrete outcomes:</p>
+                <ul style="font-size:0.82rem; color:var(--text-muted); margin: 6px 0 0 16px; line-height:1.5;">
+                  <li><strong>True Negatives (1,584):</strong> Correctly identified genuine reviews.</li>
+                  <li><strong>False Positives (534):</strong> Genuine reviews incorrectly flagged as fake.</li>
+                  <li><strong>False Negatives (247):</strong> Fake reviews missed by the model.</li>
+                  <li><strong>True Positives (4,300):</strong> Correctly identified fake reviews.</li>
+                </ul>
+              </div>
+
+              <div class="explainer-item">
+                <h4>B. What are False Positives?</h4>
+                <p>A False Positive occurs when a real, honest review is wrongly classified as fake. <em>Example:</em> An enthusiastic customer writes "AMAZING PRODUCT!! Best ever bought!!!" with all 5-stars; the model flags it due to high exclamations, inconveniencing a legitimate buyer.</p>
+              </div>
+
+              <div class="explainer-item">
+                <h4>C. What are False Negatives?</h4>
+                <p>A False Negative occurs when a fake review slips past the detector. <em>Example:</em> A paid promoter writes a calm, subtly deceptive review: "Worked adequately for my setup, meets expectations." The model fails to flag it, allowing deception onto the product page.</p>
+              </div>
+
+              <div class="explainer-item">
+                <h4>D. What is an ROC Curve?</h4>
+                <p>The Receiver Operating Characteristic curve illustrates the trade-off between the True Positive Rate (Recall) and the False Positive Rate across all decision cutoffs. A higher area under the curve (AUC = 93.72%) demonstrates superior discriminative power.</p>
+              </div>
+
+              <div class="explainer-item">
+                <h4>E. What is a Precision-Recall Curve?</h4>
+                <p>In fraud detection, genuine reviews usually outnumber fakes. The PR Curve evaluates how precision holds up as recall increases. A high PR-AUC (96.94%) proves the model captures high proportions of fraud while keeping false alarms low.</p>
+              </div>
+
+              <div class="explainer-item">
+                <h4>F. Why should accuracy not be used alone?</h4>
+                <p>If 90% of a dataset were genuine, a trivial baseline predicting "Genuine" on every single review would achieve 90% accuracy while detecting zero fakes. Precision, Recall, and F1-score ensure both classes are reliably evaluated.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Collapsible Accordion: Advanced Model Evaluation -->
+          <details class="advanced-eval-accordion" id="advancedEvalDetails">
+            <summary>
+              <span>ADVANCED MODEL EVALUATION (Curves, Validation Benchmark &amp; Detailed Matrix)</span>
+            </summary>
+            <div class="advanced-eval-content">
+              
+              <!-- Four-Model Validation Comparison Table -->
+              <div style="margin-bottom: 28px;">
+                <div class="card-header">
+                  <div>
+                    <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-main);">Four-Model Validation Benchmark Comparison</h4>
+                    <div class="card-subtitle">Benchmarked on 1,000 stratified validation reviews with actual predictions and labels</div>
+                  </div>
+                  <span class="ensemble-badge" style="font-size:0.8rem; padding: 6px 12px;">Validation Benchmark (1,000 Reviews)</span>
+                </div>
+
+                <div class="table-responsive">
+                  <table class="data-table" id="tableValidationModels">
+                    <thead>
+                      <tr>
+                        <th>Model Architecture</th>
+                        <th>Type</th>
+                        <th>Accuracy</th>
+                        <th>Precision</th>
+                        <th>Recall</th>
+                        <th>F1-Score</th>
+                        <th>ROC-AUC</th>
+                      </tr>
+                    </thead>
+                    <tbody id="valModelsTableBody">
+                      <!-- Dynamically populated from model_insights_data.json -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Interactive Curves Section -->
+              <div style="margin-bottom: 28px;">
+                <div class="card-header" style="flex-wrap: wrap; gap: 14px;">
+                  <div>
+                    <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-main);">Real Probability Evaluation Graphs</h4>
+                    <div class="card-subtitle">Constructed entirely from actual model predictions and labels (Zero fabricated summary curves)</div>
+                  </div>
+                  <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-primary btn-sm" id="btnCurveRoc" onclick="switchInsightGraph('roc')">ROC Curves</button>
+                    <button class="btn btn-secondary btn-sm" id="btnCurvePr" onclick="switchInsightGraph('pr')">PR Curves</button>
+                    <button class="btn btn-secondary btn-sm" id="btnCurveGains" onclick="switchInsightGraph('gains')">Cumulative Gains</button>
+                    <button class="btn btn-secondary btn-sm" id="btnCurveLift" onclick="switchInsightGraph('lift')">Lift Chart</button>
+                  </div>
+                </div>
+
+                <div class="chart-container" style="height: 380px;">
+                  <canvas id="chartModelInsightsCurves"></canvas>
+                </div>
+                <div id="insightChartCaption" style="font-size: 0.82rem; color: var(--text-dim); text-align: center; margin-top: 10px;">
+                  ROC Curves showing true positive rate versus false positive rate across all decision thresholds.
+                </div>
+              </div>
+
+              <!-- Confusion Matrix Visualizer -->
+              <div>
+                <div class="card-header">
+                  <div>
+                    <h4 style="font-size: 1rem; font-weight: 700; color: var(--text-main);">Confusion Matrix Visualizer</h4>
+                    <div class="card-subtitle">Actual classification outcomes across verified genuine and fake reviews</div>
+                  </div>
+                  <select id="selectConfusionModel" class="form-control" style="width: 360px;" onchange="renderSelectedConfusionMatrix()">
+                    <option value="ensemble_test">Primary Ensemble — Held-Out Test Set (6,665 reviews)</option>
+                    <option value="xgboost_full_test">Tuned XGBoost — Held-Out Test Set (6,665 reviews)</option>
+                    <option value="xgboost">Tuned XGBoost — Validation Benchmark (1,000 reviews)</option>
+                    <option value="roberta">RoBERTa — Validation Benchmark (1,000 reviews)</option>
+                    <option value="bert">BERT — Validation Benchmark (1,000 reviews)</option>
+                    <option value="deberta">DeBERTa — Validation Benchmark (1,000 reviews)</option>
+                  </select>
+                </div>
+
+                <div id="confusionMatrixContainer" style="display: flex; justify-content: center; padding: 20px;">
+                  <!-- Dynamically populated -->
+                </div>
+              </div>
+
+            </div>
+          </details>
+        </section>
+
       </div>
     </main>
   </div>
 
-  <!-- Modal: Prediction Details -->
+  <!-- History Details Modal -->
   <div class="modal-overlay" id="historyDetailModal">
-    <div class="modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; border-bottom: 1px solid var(--border-light); padding-bottom: 10px;">
+    <div class="modal-content" style="max-width: 680px;">
+      <div class="card-header">
         <div>
-          <h3 style="font-size: 15px; font-weight: 700; color: var(--text-heading);" id="histModalTitle">Prediction Audit Dossier</h3>
-          <p style="font-size: 11px; color: var(--text-muted); margin-top: 2px;" id="histModalSubtitle">ID: PRED_...</p>
+          <h3 class="card-title" id="histModalTitle">Prediction Details</h3>
+          <div class="card-subtitle" id="histModalSubtitle">ID: PRED_...</div>
         </div>
         <button class="btn btn-secondary btn-sm" onclick="closeHistoryModal()">✕</button>
       </div>
-      <div id="histModalBody"></div>
-      <div style="display: flex; justify-content: flex-end; margin-top: 16px; border-top: 1px solid var(--border-light); padding-top: 12px;">
-        <button class="btn btn-primary btn-sm" id="histModalPdfBtn" onclick="downloadModalPdf()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          <span>Download PDF Report</span>
+      <div id="histModalBody" style="max-height: 480px; overflow-y: auto; padding-right: 6px;">
+        <!-- Content populated by JS -->
+      </div>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 14px;">
+        <button class="btn btn-primary" id="histModalPdfBtn" onclick="downloadModalPdf()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          Download PDF Report
         </button>
+        <button class="btn btn-secondary" onclick="closeHistoryModal()">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal: Column Mapping -->
+  <!-- Column Mapping Modal (For Bulk Upload) -->
   <div class="modal-overlay" id="columnMappingModal">
-    <div class="modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-light); padding-bottom: 8px;">
-        <h3 style="font-size: 14px; font-weight: 700; color: var(--text-heading);">Map Dataset Columns</h3>
+    <div class="modal-content">
+      <div class="card-header">
+        <h3 class="card-title">Map Dataset Columns</h3>
         <button class="btn btn-secondary btn-sm" onclick="closeColumnModal()">✕</button>
       </div>
-      <p style="font-size: 11.5px; color: var(--text-muted); margin-bottom: 14px;">
-        Match your CSV columns with ReviewShield model inputs:
+      <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 16px;">
+        ReviewShield automatically detects standard column headers. Verify or update the mappings below for your dataset:
       </p>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
-        <div class="form-group">
-          <label class="form-label">Review Title</label>
-          <select id="mapTitle" class="form-control"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Review Text *</label>
-          <select id="mapText" class="form-control"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Rating *</label>
-          <select id="mapRating" class="form-control"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Review Date</label>
-          <select id="mapDate" class="form-control"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Reviewer ID</label>
-          <select id="mapReviewerId" class="form-control"></select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Product ID</label>
-          <select id="mapProductId" class="form-control"></select>
-        </div>
+
+      <div class="form-group">
+        <label class="form-label">Review Title Column</label>
+        <select id="mapTitle" class="form-control"></select>
       </div>
-      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+      <div class="form-group">
+        <label class="form-label">Review Text Column <span style="color:var(--fake-red)">*</span></label>
+        <select id="mapText" class="form-control" required></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Star Rating Column</label>
+        <select id="mapRating" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Review Date Column (Optional)</label>
+        <select id="mapDate" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Reviewer ID Column (Optional)</label>
+        <select id="mapReviewerId" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Product ID / ASIN Column (Optional)</label>
+        <select id="mapProductId" class="form-control"></select>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
         <button class="btn btn-secondary" onclick="closeColumnModal()">Cancel</button>
-        <button class="btn btn-primary" onclick="confirmColumnMappingAndAnalyze()">Start Batch Scoring</button>
+        <button class="btn btn-primary" onclick="confirmColumnMappingAndAnalyze()">Start Batch Analysis</button>
       </div>
     </div>
   </div>
 
+  <!-- Scripts -->
   <script src="/static/js/chart.min.js"></script>
   <script src="/static/js/app.js"></script>
 </body>

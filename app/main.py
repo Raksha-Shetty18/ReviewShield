@@ -1,4 +1,3 @@
-from app.shap_loader import get_global_shap_importance, get_shap_samples, get_shap_sample_by_id
 import os
 import json
 import io
@@ -330,22 +329,6 @@ def get_model_insights():
     with open(file_path, "r", encoding="utf-8") as f:
         data = json.load(f)
     return data
-
-
-@app.get("/api/shap/global")
-def get_shap_global(limit: int = 30):
-    return get_global_shap_importance(limit=limit)
-
-@app.get("/api/shap/samples")
-def get_shap_samples_list(limit: int = 20):
-    return get_shap_samples(limit=limit)
-
-@app.get("/api/shap/sample/{sample_id}")
-def get_shap_sample(sample_id: int):
-    res = get_shap_sample_by_id(sample_id)
-    if not res:
-        raise HTTPException(status_code=404, detail=f"Sample {sample_id} not found in SHAP benchmarks.")
-    return res
 
 @app.get("/api/patterns")
 def get_patterns():
