@@ -26,3 +26,15 @@ data/reviewers.db
 data/reviewshield_app.db
 data/reviewshield_behavioral_features.csv
 data/reviewshield_test.csv
+
+# Private keys and service-account credentials
+*.pem
+*.p8
+*.key
+*service_account*.json
+*service-account*.json
+*credentials*.json
+secrets/
+
+backups/
+*.backup

@@ -1,89 +1,103 @@
+import io
+import os
+import socket
+import tempfile
 import threading
 import time
-import requests
+import unittest
+
+import httpx
 import uvicorn
+
+import app.database as db_module
 from app.main import app
 
-def run_server():
-    uvicorn.run(app, host="127.0.0.1", port=8001, log_level="warning")
 
-server_thread = threading.Thread(target=run_server, daemon=True)
-server_thread.start()
-time.sleep(3)
+def _find_free_port() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
 
-base_url = "http://127.0.0.1:8001"
 
-print("--- Testing /api/health ---")
-r = requests.get(f"{base_url}/api/health")
-print("Status:", r.status_code, "Response:", r.json())
-assert r.status_code == 200
+class TestServerEndpointsTCP(unittest.TestCase):
+    def test_ephemeral_uvicorn_server_endpoints(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            temp_db = os.path.join(tmpdir, "server_endpoints.db")
+            orig_db = db_module.DB_PATH
+            db_module.DB_PATH = temp_db
+            db_module.init_db()
 
-print("\n--- Testing /api/dashboard/stats ---")
-r = requests.get(f"{base_url}/api/dashboard/stats")
-print("Status:", r.status_code, "Total analyzed:", r.json().get("total_analyzed"))
-assert r.status_code == 200
+            port = _find_free_port()
+            config = uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning")
+            server = uvicorn.Server(config)
+            server_thread = threading.Thread(target=server.run, daemon=True)
+            server_thread.start()
 
-print("\n--- Testing /api/sample-reviews ---")
-r = requests.get(f"{base_url}/api/sample-reviews")
-print("Status:", r.status_code, "Samples count:", len(r.json().get("samples", [])))
-assert r.status_code == 200
+            base_url = f"http://127.0.0.1:{port}"
+            try:
+                with httpx.Client(trust_env=False, timeout=5.0) as client:
+                    ready = False
+                    for _ in range(40):
+                        try:
+                            resp = client.get(f"{base_url}/api/health")
+                            if resp.status_code == 200:
+                                ready = True
+                                break
+                        except Exception:
+                            pass
+                        time.sleep(0.25)
+                    self.assertTrue(ready, "Ephemeral uvicorn server did not become ready.")
 
-print("\n--- Testing /api/patterns ---")
-r = requests.get(f"{base_url}/api/patterns")
-print("Status:", r.status_code, "Keys:", list(r.json().keys()))
-assert r.status_code == 200
+                    self.assertEqual(client.get(f"{base_url}/api/health").status_code, 200)
+                    self.assertEqual(client.get(f"{base_url}/api/dashboard/stats").status_code, 200)
+                    self.assertEqual(len(client.get(f"{base_url}/api/sample-reviews").json().get("samples", [])), 4)
+                    self.assertEqual(client.get(f"{base_url}/api/patterns").status_code, 200)
+                    self.assertEqual(client.get(f"{base_url}/api/model-insights").status_code, 200)
 
-print("\n--- Testing /api/model-insights ---")
-r = requests.get(f"{base_url}/api/model-insights")
-print("Status:", r.status_code, "Validation models:", list(r.json()["validation_benchmark"]["models"].keys()))
-assert r.status_code == 200
+                    payload_fake = {
+                        "review_title": "BEST PRODUCT EVER AMAZING!!!",
+                        "review_text": "I absolutely love this miracle product!! Five stars, everybody must buy right now!!",
+                        "rating": 5.0,
+                        "reviewer_id": "AE222NWVQMRJ5Z2NRWQS7VR2Z7RQ",
+                    }
+                    r_fake = client.post(f"{base_url}/api/predict/single", json=payload_fake, timeout=30.0)
+                    self.assertEqual(r_fake.status_code, 200)
+                    res_fake = r_fake.json()
+                    self.assertEqual(res_fake.get("prediction"), "Potentially Fake")
+                    self.assertLess(abs(res_fake.get("ensemble_fake_pct") + res_fake.get("ensemble_genuine_pct") - 100.0), 0.1)
 
-print("\n--- Testing /api/predict/single (Suspected Fake) ---")
-payload_fake = {
-    "review_title": "BEST PRODUCT EVER AMAZING!!!",
-    "review_text": "I absolutely love this miracle product!! Five stars, everybody must buy right now!!",
-    "rating": 5.0,
-    "reviewer_id": "AE222NWVQMRJ5Z2NRWQS7VR2Z7RQ"
-}
-r = requests.post(f"{base_url}/api/predict/single", json=payload_fake)
-print("Status:", r.status_code)
-res = r.json()
-print("Prediction:", res.get("prediction"))
-print("Ensemble Fake %:", res.get("ensemble_fake_pct"), "Genuine %:", res.get("ensemble_genuine_pct"))
-print("Models:", {k: v.get("fake_pct") for k, v in res.get("models_breakdown", {}).items()})
-print("Explanation excerpt:", res.get("explainable_ai", {}).get("natural_language_summary"))
-assert r.status_code == 200
-assert res.get("prediction") == "Potentially Fake"
-assert abs(res.get("ensemble_fake_pct") + res.get("ensemble_genuine_pct") - 100.0) < 0.1
+                    payload_gen = {
+                        "review_title": "Detailed feedback after 3 weeks",
+                        "review_text": (
+                            "I purchased this item three weeks ago. The battery lasts around 8 hours, plastic feels "
+                            "somewhat cheap but sound quality is decent for commuting. A bit overpriced at $60."
+                        ),
+                        "rating": 3.0,
+                        "reviewer_id": "",
+                    }
+                    r_gen = client.post(f"{base_url}/api/predict/single", json=payload_gen, timeout=30.0)
+                    self.assertEqual(r_gen.status_code, 200)
+                    res_gen = r_gen.json()
+                    self.assertFalse(res_gen.get("has_reviewer_history"))
+                    self.assertLess(abs(res_gen.get("ensemble_fake_pct") + res_gen.get("ensemble_genuine_pct") - 100.0), 0.1)
 
-print("\n--- Testing /api/predict/single (Suspected Genuine) ---")
-payload_gen = {
-    "review_title": "Detailed feedback after 3 weeks",
-    "review_text": "I purchased this item three weeks ago. The battery lasts around 8 hours, plastic feels somewhat cheap but sound quality is decent for commuting. A bit overpriced at $60.",
-    "rating": 3.0,
-    "reviewer_id": ""  # No reviewer ID -> unobserved history
-}
-r = requests.post(f"{base_url}/api/predict/single", json=payload_gen)
-print("Status:", r.status_code)
-res_gen = r.json()
-print("Prediction:", res_gen.get("prediction"))
-print("Ensemble Fake %:", res_gen.get("ensemble_fake_pct"), "Genuine %:", res_gen.get("ensemble_genuine_pct"))
-print("Reviewer history unobserved handled correctly:", not res_gen.get("has_reviewer_history"))
-assert r.status_code == 200
-assert abs(res_gen.get("ensemble_fake_pct") + res_gen.get("ensemble_genuine_pct") - 100.0) < 0.1
+                    csv_data = (
+                        "review_title,review_text,rating,reviewer_id\n"
+                        '"Awesome purchase","Works exactly as advertised, very pleased.",5,"AE222NWVQMRJ5Z2NRWQS7VR2Z7RQ"\n'
+                        '"Total scam fake","Broke after one hour, refund refused!",1,""\n'
+                    )
+                    r_bulk = client.post(
+                        f"{base_url}/api/predict/bulk",
+                        files={"file": ("test.csv", io.BytesIO(csv_data.encode("utf-8")), "text/csv")},
+                        timeout=30.0,
+                    )
+                    self.assertEqual(r_bulk.status_code, 200)
+                    self.assertEqual(r_bulk.json().get("total_uploaded"), 2)
+            finally:
+                server.should_exit = True
+                server_thread.join(timeout=5)
+                db_module.DB_PATH = orig_db
 
-print("\n--- Testing /api/predict/bulk (CSV upload) ---")
-csv_data = "review_title,review_text,rating,reviewer_id\n" \
-           "\"Awesome purchase\",\"Works exactly as advertised, very pleased.\",5,\"AE222NWVQMRJ5Z2NRWQS7VR2Z7RQ\"\n" \
-           "\"Total scam fake\",\"Broke after one hour, refund refused!\",1,\"\"\n"
-files = {"file": ("test.csv", csv_data, "text/csv")}
-r = requests.post(f"{base_url}/api/predict/bulk", files=files)
-print("Status:", r.status_code)
-bulk_res = r.json()
-print("Total uploaded:", bulk_res.get("total_uploaded"))
-print("Fake count:", bulk_res.get("fake_count"), "Genuine count:", bulk_res.get("genuine_count"))
-assert r.status_code == 200
-assert bulk_res.get("total_uploaded") == 2
 
-print("\nALL SERVER ENDPOINTS TESTED AND VERIFIED SUCCESSFULLY!")
-
+if __name__ == "__main__":
+    unittest.main()

@@ -583,10 +583,12 @@ class InferenceEngine:
         # 1. XGBoost batch inference
         text_mat = self.vectorizer.transform(combined_texts)
         num_rows = []
+        has_history_flags = []
         for i in range(total_rows):
             t_feats = self.extract_textual_features(combined_texts[i])
             r_hist = self.lookup_reviewer_history(rev_ids[i])
             has_h = r_hist is not None
+            has_history_flags.append(has_h)
 
             nd = {col: np.nan for col in self.numeric_features}
             nd["review_rating"] = float(ratings[i])
@@ -671,6 +673,7 @@ class InferenceEngine:
                 "rating": float(ratings[i]),
                 "review_date": dates[i],
                 "reviewer_id": rev_ids[i],
+                "has_reviewer_history": has_history_flags[i],
                 "product_id": prod_ids[i],
                 "fake_prob": round(p_ens, 4),
                 "genuine_prob": round(p_gen, 4),

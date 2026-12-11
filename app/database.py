@@ -84,6 +84,29 @@ def init_db():
     conn.commit()
     conn.close()
 
+def _clean_optional_date(val: Any) -> Optional[str]:
+    """Preserve missing review dates as None rather than fabricating today's date."""
+    if val is None:
+        return None
+    cleaned = str(val).strip()
+    return cleaned if cleaned else None
+
+
+def _clean_optional_rating(val: Any) -> Optional[float]:
+    """Preserve missing ratings as None (SQLite NULL) rather than fabricating 5.0."""
+    if val is None or isinstance(val, bool):
+        return None
+    if isinstance(val, str) and not val.strip():
+        return None
+    try:
+        num = float(val)
+    except (TypeError, ValueError):
+        return None
+    if num != num:  # NaN check
+        return None
+    return num
+
+
 def log_analysis(data: dict) -> dict:
     conn = get_db()
     cursor = conn.cursor()
@@ -113,8 +136,8 @@ def log_analysis(data: dict) -> dict:
         data.get("source", "single"),
         data.get("review_title", ""),
         data.get("review_text", ""),
-        float(data.get("rating") if data.get("rating") is not None else 5.0),
-        data.get("review_date") or datetime.utcnow().strftime("%Y-%m-%d"),
+        _clean_optional_rating(data.get("rating")),
+        _clean_optional_date(data.get("review_date")),
         data.get("reviewer_id") or "",
         data.get("product_id") or "",
         data.get("ensemble_prediction", "Potentially Fake"),
@@ -165,8 +188,8 @@ def log_bulk_analyses(records: list, batch_id: Optional[str] = None) -> str:
             r.get("source", "bulk"),
             r.get("review_title", ""),
             r.get("review_text", ""),
-            float(r.get("rating") if r.get("rating") is not None else 5.0),
-            r.get("review_date") or datetime.utcnow().strftime("%Y-%m-%d"),
+            _clean_optional_rating(r.get("rating")),
+            _clean_optional_date(r.get("review_date")),
             r.get("reviewer_id") or "",
             r.get("product_id") or "",
             r.get("ensemble_prediction", "Potentially Fake"),
@@ -307,7 +330,33 @@ def get_dashboard_stats() -> dict:
     """)
     distribution_points = [dict(row) for row in cursor.fetchall()]
     distribution_points.reverse()  # chronological order
-    
+
+    cursor.execute("""
+        SELECT COALESCE(NULLIF(source, ''), 'single') AS source_key,
+               COUNT(*) AS total,
+               SUM(CASE WHEN ensemble_prediction = 'Potentially Fake' THEN 1 ELSE 0 END) AS fake_count,
+               SUM(CASE WHEN ensemble_prediction = 'Potentially Genuine' THEN 1 ELSE 0 END) AS genuine_count
+        FROM analyzed_reviews
+        GROUP BY source_key
+        ORDER BY total DESC
+        LIMIT 12
+    """)
+    platform_breakdown = [dict(row) for row in cursor.fetchall()]
+
+    cursor.execute("""
+        SELECT SUBSTR(COALESCE(analysis_timestamp, ''), 1, 10) AS day,
+               COUNT(*) AS total,
+               SUM(CASE WHEN ensemble_prediction = 'Potentially Fake' THEN 1 ELSE 0 END) AS fake_count,
+               SUM(CASE WHEN ensemble_prediction = 'Potentially Genuine' THEN 1 ELSE 0 END) AS genuine_count
+        FROM analyzed_reviews
+        WHERE analysis_timestamp IS NOT NULL AND analysis_timestamp != ''
+        GROUP BY day
+        ORDER BY day DESC
+        LIMIT 14
+    """)
+    activity_by_day = [dict(row) for row in cursor.fetchall()]
+    activity_by_day.reverse()
+
     conn.close()
     
     fake_pct = round((fake_count / total_analyzed * 100), 1) if total_analyzed > 0 else 0
@@ -321,5 +370,7 @@ def get_dashboard_stats() -> dict:
         "genuine_percentage": genuine_pct,
         "batch_count": batch_count,
         "recent_activity": recent_activity,
-        "distribution_points": distribution_points
+        "distribution_points": distribution_points,
+        "platform_breakdown": platform_breakdown,
+        "activity_by_day": activity_by_day,
     }

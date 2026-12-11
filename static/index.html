@@ -9,12 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="is-home-view">
   <div class="app-container">
     <!-- Sidebar Navigation -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="appSidebar" aria-label="Main Navigation">
       <div class="sidebar-header">
-        <div class="brand-icon">
+        <div class="brand-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
           </svg>
@@ -25,38 +25,57 @@
         </div>
       </div>
 
-      <nav class="sidebar-nav">
-        <a class="nav-item active" data-tab="home">
-          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <nav class="sidebar-nav" aria-label="Primary sections">
+        <div class="nav-section-label">Workspace</div>
+        <a class="nav-item active" data-tab="home" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
           <span class="nav-text">Home</span>
         </a>
-        <a class="nav-item" data-tab="dashboard">
-          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+        <a class="nav-item" data-tab="dashboard" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
           <span class="nav-text">Dashboard</span>
         </a>
-        <a class="nav-item" data-tab="single-review">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-          <span class="nav-text">Single Review Analysis</span>
+
+        <div class="nav-section-label">Analyze Reviews</div>
+        <a class="nav-item" data-tab="single-review" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+          <span class="nav-text">Analyze Reviews</span>
         </a>
-        <a class="nav-item" data-tab="bulk-review">
-          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-          <span class="nav-text">Bulk Review Analysis</span>
+        <a class="nav-item" data-tab="product-url" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+          <span class="nav-text">Product URL Analysis</span>
         </a>
-        <a class="nav-item" data-tab="explainable-ai">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        <a class="nav-item" data-tab="bulk-review" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <span class="nav-text">Upload Reviews</span>
+        </a>
+        <a class="nav-item" data-tab="review-sources" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+          <span class="nav-text">Platform Integrations</span>
+        </a>
+
+        <div class="nav-section-label">Intelligence</div>
+        <a class="nav-item" data-tab="explainable-ai" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
           <span class="nav-text">Explainable AI</span>
         </a>
-        <a class="nav-item" data-tab="behaviour-patterns">
-          <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
-          <span class="nav-text">Behaviour & Patterns</span>
+        <a class="nav-item" data-tab="behaviour-patterns" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+          <span class="nav-text">Behaviour &amp; Patterns</span>
         </a>
-        <a class="nav-item" data-tab="model-insights">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <a class="nav-item" data-tab="model-insights" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
           <span class="nav-text">Model Insights</span>
         </a>
-        <a class="nav-item" data-tab="history">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-          <span class="nav-text">Prediction History</span>
+
+        <div class="nav-section-label">Audit &amp; System</div>
+        <a class="nav-item" data-tab="history" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <span class="nav-text">History</span>
+        </a>
+        <a class="nav-item" data-tab="settings" tabindex="0">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span class="nav-text">Settings</span>
         </a>
       </nav>
 
@@ -70,14 +89,38 @@
     </aside>
 
     <!-- Main Wrapper -->
-    <main class="main-wrapper">
+    <main class="main-wrapper" style="min-width: 0;">
       <header class="topbar">
         <div class="topbar-left">
-          <h2 class="page-title" id="pageTitle">ReviewShield – AI-Powered Fake Review Detection</h2>
+          <button type="button" class="sidebar-mobile-btn" id="btnMobileSidebar" onclick="toggleMobileSidebar()" aria-label="Toggle sidebar navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+          <a class="home-header-brand" href="#home" onclick="event.preventDefault(); switchTab('home');" aria-label="ReviewShield Home">
+            <span class="home-header-logo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/>
+              </svg>
+            </span>
+            <span class="home-header-brand-name">ReviewShield</span>
+          </a>
+          <h2 class="page-title" id="pageTitle">Home</h2>
         </div>
         <div class="topbar-right">
+          <nav class="topbar-nav-links" aria-label="Primary Header Navigation">
+            <a class="topbar-nav-link active" data-tab="home" href="#home" onclick="event.preventDefault(); switchTab('home');">Home</a>
+            <a class="topbar-nav-link" data-tab="dashboard" href="#dashboard" onclick="event.preventDefault(); switchTab('dashboard');">Dashboard</a>
+            <a class="topbar-nav-link" data-tab="history" href="#history" onclick="event.preventDefault(); switchTab('history');">History</a>
+          </nav>
+          <div class="topbar-search-wrap">
+            <svg class="topbar-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="topbarQuickSearch" class="topbar-search-input" placeholder="Search platforms or press Enter for history..." aria-label="Quick search platforms or analysis history" oninput="handleTopbarSearchInput()" onkeydown="handleTopbarSearchKeydown(event)">
+          </div>
+          <button type="button" class="theme-toggle-btn" id="btnThemeToggle" onclick="toggleTheme()" aria-label="Toggle light or dark appearance">
+            <span id="themeToggleIcon" aria-hidden="true">&#9789;</span>
+            <span id="themeToggleLabel">Dark Mode</span>
+          </button>
           <div class="status-pill">
-            <span class="pulse-dot"></span> Primary Ensemble Active (55% XGB + 45% RoBERTa)
+            <span class="pulse-dot"></span> Ensemble Ready
           </div>
         </div>
       </header>
@@ -97,114 +140,113 @@
           </defs>
         </svg>
 
-        <!-- ================= TAB 0: HOME / HERO PAGE ================= -->
-        <section class="tab-pane active" id="pane-home">
-          <!-- Minimal Hero Card -->
-          <div class="home-hero-card">
-            <div class="home-badge">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L3 7v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V7l-9-5z"/></svg>
-              AI-Powered Fake Review Intelligence
-            </div>
-            <h1 class="home-title">ReviewShield</h1>
-            <p class="home-tagline">Trust the Reviews. Understand the Patterns.</p>
-            <p class="home-description">
-              ReviewShield analyses product reviews using machine learning, review text, reviewer behaviour, and temporal patterns to identify potentially fake reviews and provide transparent, explainable audit reports.
-            </p>
-            <div class="home-actions">
-              <button class="btn btn-primary btn-lg" onclick="switchTab('single-review')">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                Analyse a Review
-              </button>
-              <button class="btn btn-teal btn-lg" onclick="switchTab('bulk-review')">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                Analyse Multiple Reviews
-              </button>
-            </div>
-          </div>
-
-          <!-- How ReviewShield Works in 3 Steps -->
-          <div class="card" style="margin-top: 24px;">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">How ReviewShield Works in Three Steps</h3>
-                <div class="card-subtitle">End-to-end multi-dimensional review verification</div>
-              </div>
-            </div>
-            <div class="steps-grid">
-              <div class="step-card">
-                <div class="step-number">1</div>
-                <h4 class="step-title">Review &amp; Metadata Input</h4>
-                <p class="step-desc">
-                  Submit customer review text, star ratings, reviewer ID, and product metadata. ReviewShield evaluates text stylometry and queries historical account velocity without synthesizing unobserved history.
-                </p>
-              </div>
-              <div class="step-card">
-                <div class="step-number">2</div>
-                <h4 class="step-title">Dual-Stream AI Inference</h4>
-                <p class="step-desc">
-                  Input is processed simultaneously by tuned gradient-boosted decision trees (XGBoost) and contextual transformer self-attention (RoBERTa), fused via our validated 55/45 primary ensemble.
-                </p>
-              </div>
-              <div class="step-card">
-                <div class="step-number">3</div>
-                <h4 class="step-title">Explainable Risk &amp; PDF Report</h4>
-                <p class="step-desc">
-                  Receive transparent risk probabilities, TreeSHAP factor attributions showing why the score shifted, and download a formal multi-section audit PDF report saved permanently to the database.
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Compact About ReviewShield Section -->
-          <div class="card" style="margin-top: 24px;">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">About ReviewShield</h3>
-                <div class="card-subtitle">Engineering principles, dataset context, and verification methodology</div>
-              </div>
-            </div>
-            <div style="font-size: 0.92rem; color: var(--text-muted); line-height: 1.6;">
-              <p style="margin-bottom: 12px;">
-                ReviewShield was engineered to combat deceptive e-commerce feedback by moving beyond simple keyword checks: fusing <strong>handcrafted behavioral signals</strong> (reviewer rating bias, review burst frequency, product diversity) with <strong>state-of-the-art neural natural language understanding</strong>.
+        <!-- ================= TAB 0: PREMIUM MINIMAL SAAS HOMEPAGE ================= -->
+        <section class="tab-pane active" id="pane-home" aria-label="ReviewShield Home">
+          <div class="minimal-home-wrapper">
+            <header class="minimal-home-header">
+              <div class="minimal-home-eyebrow">AI-POWERED REVIEW ANALYSIS</div>
+              <h1 class="minimal-home-tagline">
+                Trust What You Buy.<br>
+                <span class="minimal-home-accent">Detect Fake Reviews.</span>
+              </h1>
+              <p class="minimal-home-desc">
+                Analyze individual reviews, bulk files, or product URLs with ReviewShield's AI-powered detection system.
               </p>
-              <div class="disclaimer-box" style="margin-top: 8px;">
-                <strong>Research &amp; Screening Notice:</strong>
-                ReviewShield was developed using historical consumer reviews (2011–2021) utilizing reviewer-derived proxy labels. Output scores serve as screening indicators to guide human verification and audit workflows, not as definitive legal determinations.
-              </div>
+            </header>
+
+            <div class="minimal-home-grid">
+              <article class="minimal-action-card">
+                <div class="minimal-action-body">
+                  <div class="minimal-action-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <line x1="10" y1="9" x2="8" y2="9"></line>
+                    </svg>
+                  </div>
+                  <h2 class="minimal-action-title">Single Review</h2>
+                  <p class="minimal-action-desc">Check an individual review.</p>
+                </div>
+                <button type="button" class="btn btn-teal minimal-action-btn" id="btnHomeSingleReview" onclick="switchTab('single-review')">
+                  Analyze Single Review
+                </button>
+              </article>
+
+              <article class="minimal-action-card">
+                <div class="minimal-action-body">
+                  <div class="minimal-action-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                      <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+                      <path d="M12 11v6"></path>
+                      <polyline points="9 14 12 11 15 14"></polyline>
+                    </svg>
+                  </div>
+                  <h2 class="minimal-action-title">Bulk Reviews</h2>
+                  <p class="minimal-action-desc">Analyze multiple reviews using CSV or Excel files.</p>
+                </div>
+                <button type="button" class="btn btn-teal minimal-action-btn" id="btnHomeBulkReviews" onclick="switchTab('bulk-review')">
+                  Upload Reviews
+                </button>
+              </article>
+
+              <article class="minimal-action-card">
+                <div class="minimal-action-body">
+                  <div class="minimal-action-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="2" y1="12" x2="22" y2="12"></line>
+                      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    </svg>
+                  </div>
+                  <h2 class="minimal-action-title">Product URL Analysis</h2>
+                  <p class="minimal-action-desc">Paste a supported product URL to extract and analyze available reviews.</p>
+                </div>
+                <button type="button" class="btn btn-teal minimal-action-btn" id="btnHomeProductUrl" onclick="switchTab('product-url')">
+                  Analyze Product URL
+                </button>
+              </article>
             </div>
+
+            <p class="minimal-home-trust" aria-label="Key capabilities">
+              AI-powered detection | Multiple review sources | Detailed analysis reports
+            </p>
           </div>
         </section>
 
         <!-- ================= TAB 1: DASHBOARD ================= -->
-        <section class="tab-pane" id="pane-dashboard">
+        <section class="tab-pane" id="pane-dashboard" aria-label="ReviewShield Analytics Dashboard">
           <!-- Action Banner -->
           <div class="action-banner">
             <div class="banner-content">
-              <h2>Dual-Stream Review Verification Active</h2>
-              <p>ReviewShield combines tabular behavioral analysis with fine-tuned transformer language models to detect fraudulent reviews with 88.28% verified accuracy.</p>
+              <h2>Dual-Stream Review Intelligence Dashboard</h2>
+              <p>Live SQLite analytics, platform-wise breakdowns, recent verification history, and platform availability using the 55% XGBoost + 45% RoBERTa ensemble.</p>
             </div>
             <div class="banner-actions">
-              <button class="btn btn-secondary" onclick="switchTab('single-review')">Test a Review</button>
-              <button class="btn btn-teal" onclick="switchTab('bulk-review')">Upload Batch</button>
+              <button type="button" class="btn btn-secondary" onclick="switchTab('single-review')">Single Review</button>
+              <button type="button" class="btn btn-teal" onclick="switchTab('bulk-review')">Upload Reviews</button>
+              <button type="button" class="btn btn-primary" onclick="switchTab('product-url')">Product URL</button>
             </div>
           </div>
 
-          <!-- Quick Metric Stats -->
+          <!-- Unified Live Metric Stats -->
           <div class="stats-grid" id="dashboardStatsGrid">
             <div class="stat-card">
               <div class="stat-icon blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
               </div>
               <div>
-                <div class="stat-label">Total Predictions</div>
+                <div class="stat-label">Total Reviews Analyzed</div>
                 <div class="stat-value" id="kpiTotalPredictions">0</div>
-                <div class="stat-meta">In local audit database</div>
+                <div class="stat-meta">Persisted in audit DB</div>
               </div>
             </div>
 
             <div class="stat-card">
               <div class="stat-icon red">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
               </div>
               <div>
                 <div class="stat-label">Fake Reviews Flagged</div>
@@ -215,7 +257,7 @@
 
             <div class="stat-card">
               <div class="stat-icon green">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
               </div>
               <div>
                 <div class="stat-label">Genuine Reviews</div>
@@ -225,8 +267,8 @@
             </div>
 
             <div class="stat-card">
-              <div class="stat-icon cyan">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              <div class="stat-icon amber">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
               </div>
               <div>
                 <div class="stat-label">Ensemble Test Acc</div>
@@ -237,23 +279,34 @@
 
             <div class="stat-card">
               <div class="stat-icon purple" style="background:#f3e8ff; color:#9333ea;">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
               </div>
               <div>
                 <div class="stat-label">Analysis Batches</div>
                 <div class="stat-value" id="kpiTotalBatches" style="color:#9333ea;">0</div>
-                <div class="stat-meta">Bulk uploads stored</div>
+                <div class="stat-meta">CSV/XLSX &amp; URL batches</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon cyan">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+              </div>
+              <div>
+                <div class="stat-label">Supported Platforms</div>
+                <div class="stat-value" id="homeStatPlatforms">20</div>
+                <div class="stat-meta">Shopping, App &amp; Business</div>
               </div>
             </div>
           </div>
 
-          <!-- Charts Row -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
-            <div class="card">
+          <!-- Dashboard Charts Grid (Verdict, Risk Confidence, Platform Breakdown, Activity Timeline) -->
+          <div class="dash-charts-grid">
+            <div class="card" style="margin-bottom: 0;">
               <div class="card-header">
                 <div>
-                  <h3 class="card-title">Recent Verdict Breakdown</h3>
-                  <div class="card-subtitle">Distribution of fake vs genuine classifications</div>
+                  <h3 class="card-title">Fake vs Genuine Distribution</h3>
+                  <div class="card-subtitle">Actual SQLite classification split</div>
                 </div>
               </div>
               <div class="chart-container" style="height: 240px;">
@@ -261,7 +314,7 @@
               </div>
             </div>
 
-            <div class="card">
+            <div class="card" style="margin-bottom: 0;">
               <div class="card-header">
                 <div>
                   <h3 class="card-title">Ensemble Risk Confidence Distribution</h3>
@@ -272,35 +325,165 @@
                 <canvas id="chartDashboardHistory"></canvas>
               </div>
             </div>
+
+            <div class="card" style="margin-bottom: 0;">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Analyses by Source / Platform</h3>
+                  <div class="card-subtitle">Grouped breakdown of stored audits</div>
+                </div>
+              </div>
+              <div class="chart-container" style="height: 240px;">
+                <canvas id="chartHomePlatforms"></canvas>
+                <div class="chart-empty-state" id="homeEmptyPlatforms">No platform analysis records stored yet.</div>
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom: 0;">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Recent Analysis Activity</h3>
+                  <div class="card-subtitle">Daily volume from audit timestamps</div>
+                </div>
+              </div>
+              <div class="chart-container" style="height: 240px;">
+                <canvas id="chartHomeActivity"></canvas>
+                <div class="chart-empty-state" id="homeEmptyActivity">Recent timeline chart activates as analyses are saved.</div>
+              </div>
+            </div>
           </div>
 
-          <!-- Live Persistent Database Predictions Table -->
-          <div class="card" style="margin-bottom: 24px;">
-            <div class="card-header">
+          <!-- Smart Platform-Aware Quick Workspace -->
+          <div class="card" id="homeQuickAnalysisCard" style="margin-bottom: 24px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
               <div>
-                <h3 class="card-title">Recent Live Analyses (Stored in Audit Database)</h3>
-                <div class="card-subtitle">Live inspection records saved persistently in SQLite — updates automatically upon prediction</div>
+                <h3 class="card-title">Platform Workspace &amp; Availability Checker</h3>
+                <div class="card-subtitle">Inspect supported access methods — URL extraction where authorized, or CSV/XLSX upload for upload-only sites</div>
               </div>
-              <button class="btn btn-secondary btn-sm" onclick="loadDashboardStats()">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-                Refresh Live Data
-              </button>
+              <span class="cap-badge cap-badge-url" id="homeSelectedCapBadge">URL Analysis Available</span>
+            </div>
+
+            <div class="quick-workspace-grid">
+              <div>
+                <div class="form-group" style="margin-bottom: 12px;">
+                  <label class="form-label" for="homePlatformSelect">Target Platform</label>
+                  <select id="homePlatformSelect" class="form-control" onchange="handleHomePlatformSelectionChange()">
+                    <option value="flipkart">Flipkart (URL Analysis Available)</option>
+                    <option value="amazon">Amazon (URL Analysis Available)</option>
+                    <option value="ajio">AJIO (Upload Only)</option>
+                    <option value="myntra">Myntra (Upload Only)</option>
+                    <option value="mamaearth">Mamaearth (Upload Only)</option>
+                    <option value="steam">Steam (API Available)</option>
+                    <option value="apple_app_store">Apple App Store (API Available)</option>
+                    <option value="etsy">Etsy (API Available)</option>
+                    <option value="wordpress">WordPress.org Plugins (API Available)</option>
+                  </select>
+                </div>
+                <div id="homeSelectedPlatformSummary" class="disclaimer-box" style="margin-top: 0;">
+                  Select a platform above or click any platform card below to configure your analysis workflow.
+                </div>
+              </div>
+
+              <div>
+                <!-- URL Input Flow (Shown ONLY when selected platform supports URL extraction) -->
+                <div id="homeUrlActionPanel">
+                  <label class="form-label" for="homeQuickUrlInput">Product / App URL</label>
+                  <div class="url-fetch-row">
+                    <input type="url" id="homeQuickUrlInput" class="form-control" placeholder="Paste supported product or app URL..." autocomplete="off">
+                    <button type="button" class="btn btn-primary" id="btnHomeAnalyzeUrl" onclick="submitHomeQuickUrl()" style="white-space: nowrap;">
+                      Analyze URL
+                    </button>
+                  </div>
+                  <div id="homeQuickUrlFeedback" style="font-size:0.78rem; color:var(--text-dim); margin-top:8px;" aria-live="polite">
+                    Runs platform validation, authorized extraction, ML ensemble scoring, and PDF-ready reporting.
+                  </div>
+                </div>
+
+                <!-- Upload-Only Flow (Shown for AJIO, Myntra, Mamaearth & Safe-Mode platforms — NO active URL button) -->
+                <div id="homeUploadOnlyPanel" style="display: none; padding: 16px; border-radius: var(--radius-sm); background: var(--amber-soft); border: 1px solid var(--amber-border);">
+                  <div style="font-weight: 700; font-size: 0.92rem; color: #92400E; margin-bottom: 6px;" id="homeUploadOnlyTitle">
+                    Upload-Only Platform
+                  </div>
+                  <p style="font-size: 0.84rem; color: #78350F; line-height: 1.5; margin-bottom: 12px;" id="homeUploadOnlyNotice">
+                    Automated URL extraction is unavailable for this platform because no free, authorized public review API exists and terms restrict scraping.
+                  </p>
+                  <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" class="btn btn-teal btn-sm" id="btnHomeSwitchToUpload" onclick="openUploadForSelectedPlatform()">
+                      Upload CSV / XLSX Reviews &rarr;
+                    </button>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="downloadSampleTemplate()">
+                      Download CSV Template
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platform Integrations & Availability Grid -->
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="card-title">Platform Integrations &amp; Availability</h3>
+                <div class="card-subtitle">Honest capability labels separating official APIs, authorized URL extraction, and CSV/XLSX upload-only sources</div>
+              </div>
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <input type="search" id="homePlatformSearch" class="form-control" style="width: 220px;" placeholder="Filter platforms (e.g. AJIO, Steam)..." aria-label="Filter supported platforms" oninput="renderHomePlatformsCatalog()">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="switchTab('review-sources')">
+                  Connector Diagnostics &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="platform-toolbar">
+              <div class="filter-chips" id="homePlatformFilterChips" role="tablist" aria-label="Platform capability filter">
+                <button type="button" class="filter-chip active" data-filter="ALL" onclick="setHomePlatformFilter('ALL', this)">All Platforms</button>
+                <button type="button" class="filter-chip" data-filter="API_AVAILABLE" onclick="setHomePlatformFilter('API_AVAILABLE', this)">API Available</button>
+                <button type="button" class="filter-chip" data-filter="AUTHORIZED_URL_EXTRACTION" onclick="setHomePlatformFilter('AUTHORIZED_URL_EXTRACTION', this)">URL Analysis Available</button>
+                <button type="button" class="filter-chip" data-filter="UPLOAD_ONLY" onclick="setHomePlatformFilter('UPLOAD_ONLY', this)">Upload Only</button>
+                <button type="button" class="filter-chip" data-filter="shopping" onclick="setHomePlatformFilter('shopping', this)">Shopping</button>
+                <button type="button" class="filter-chip" data-filter="app_store" onclick="setHomePlatformFilter('app_store', this)">App Stores</button>
+                <button type="button" class="filter-chip" data-filter="business" onclick="setHomePlatformFilter('business', this)">Business</button>
+              </div>
+            </div>
+
+            <div class="platform-catalog-grid" id="homePlatformsGrid">
+              <div style="grid-column: 1 / -1; text-align: center; padding: 24px; color: var(--text-dim);">
+                Loading platform capability registry...
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Live Analysis History & Summaries Table -->
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="card-title">Recent Analysis History &amp; Review Summaries</h3>
+                <div class="card-subtitle">Live inspection records saved persistently in SQLite — inspect summaries or download 8-section PDF audit reports</div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="loadDashboardStats()">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                  Refresh Live Data
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('history')">Full History &rarr;</button>
+              </div>
             </div>
             <div class="table-responsive">
-              <table class="data-table" id="dashboardLiveTable">
+              <table class="data-table" id="homeRecentHistoryTable">
                 <thead>
                   <tr>
-                    <th>Prediction ID</th>
-                    <th>Timestamp</th>
-                    <th>Review Content Preview</th>
-                    <th>Rating</th>
-                    <th>Ensemble Score</th>
+                    <th>Product / Review Summary</th>
+                    <th>Platform / Source</th>
                     <th>Classification</th>
-                    <th>Action</th>
+                    <th>Fake Risk</th>
+                    <th>Rating</th>
+                    <th>Analysis Date</th>
+                    <th>Report Action</th>
                   </tr>
                 </thead>
-                <tbody id="dashRecentActivityBody">
-                  <tr><td colspan="7" style="text-align:center; padding:20px; color:var(--text-dim);">Loading live activity...</td></tr>
+                <tbody id="homeRecentHistoryBody">
+                  <tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-dim);">Loading recent analyses from database...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -404,26 +587,70 @@
           </div>
         </section>
 
-        <!-- ================= TAB 3: BULK REVIEW ANALYSIS ================= -->
+        <!-- ================= TAB 3: UNIVERSAL BULK REVIEW ANALYSIS ================= -->
         <section class="tab-pane" id="pane-bulk-review">
           <!-- Upload Area -->
           <div class="card" style="margin-bottom: 24px;">
-            <div class="card-header">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
               <div>
-                <h3 class="card-title">Upload Bulk Review Dataset</h3>
-                <div class="card-subtitle">Analyze batches of reviews via CSV or Excel (.xlsx/.xls) using the exact same multi-model inference pipeline</div>
+                <h3 class="card-title">Universal CSV / XLSX Review Import</h3>
+                <div class="card-subtitle">Analyze review exports from AJIO, Myntra, Mamaearth, Flipkart, Amazon, or any supported platform with flexible column mapping and duplicate detection</div>
               </div>
-              <button class="btn btn-secondary btn-sm" onclick="downloadSampleTemplate()">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="downloadSampleTemplate()">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                 Download CSV Template
               </button>
+            </div>
+
+            <div class="upload-meta-grid">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="bulkPlatformSelect">Source Platform (Optional)</label>
+                <select id="bulkPlatformSelect" class="form-control">
+                  <option value="">Auto / General CSV Upload</option>
+                  <option value="ajio">AJIO (Upload Only)</option>
+                  <option value="myntra">Myntra (Upload Only)</option>
+                  <option value="mamaearth">Mamaearth (Upload Only)</option>
+                  <option value="flipkart">Flipkart</option>
+                  <option value="amazon">Amazon</option>
+                  <option value="ebay">eBay</option>
+                  <option value="walmart">Walmart</option>
+                  <option value="target">Target</option>
+                  <option value="bestbuy">Best Buy</option>
+                  <option value="newegg">Newegg</option>
+                  <option value="aliexpress">AliExpress</option>
+                  <option value="etsy">Etsy</option>
+                  <option value="steam">Steam</option>
+                  <option value="apple_app_store">Apple App Store</option>
+                  <option value="google_play">Google Play Store</option>
+                  <option value="wordpress">WordPress.org Plugins</option>
+                  <option value="trustpilot">Trustpilot (Authorized Export)</option>
+                  <option value="g2">G2 (Authorized Export)</option>
+                  <option value="yelp">Yelp (Authorized Export)</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="bulkProductName">Product Name (Optional)</label>
+                <input type="text" id="bulkProductName" class="form-control" placeholder="e.g. AJIO Cotton Kurta / Mamaearth Vitamin C">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="bulkProductUrl">Product URL Metadata (Optional)</label>
+                <input type="url" id="bulkProductUrl" class="form-control" placeholder="https://www.ajio.com/... or https://www.myntra.com/...">
+              </div>
+            </div>
+
+            <div style="margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+              <label style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--text-muted); cursor: pointer;">
+                <input type="checkbox" id="bulkDeduplicateCheckbox" checked style="accent-color: var(--primary); width: 16px; height: 16px;">
+                <span>Automatically detect &amp; remove duplicate review rows (missing metadata stays N/A / NULL)</span>
+              </label>
+              <span style="font-size: 0.76rem; color: var(--text-dim);">Recognizes: <code>review</code>, <code>review_text</code>, <code>content</code>, <code>comment</code>, <code>title</code>, <code>rating</code>, <code>reviewer</code>, <code>date</code>, <code>verified_purchase</code>, <code>helpful_votes</code></span>
             </div>
 
             <div class="upload-dropzone" id="uploadDropzone" onclick="document.getElementById('bulkFileInput').click()">
               <input type="file" id="bulkFileInput" accept=".csv, .xlsx, .xls" style="display: none;" onchange="handleFileSelected(event)">
               <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
               <div class="upload-title">Drag &amp; drop your review dataset here, or click to browse</div>
-              <div class="upload-hint">Supports CSV and Excel (.xlsx, .xls) files up to 1,000 reviews per batch</div>
+              <div class="upload-hint">Supports UTF-8 CSV and Excel (.xlsx, .xls) files up to 10 MB / 1,000 reviews per batch</div>
             </div>
 
             <div class="loading-container" id="bulkLoadingIndicator">
@@ -441,9 +668,9 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
                 </div>
                 <div>
-                  <div class="stat-label">Total Uploaded</div>
+                  <div class="stat-label">Valid Reviews</div>
                   <div class="stat-value" id="bulkTotalUploaded">0</div>
-                  <div class="stat-meta">Processed in batch</div>
+                  <div class="stat-meta" id="bulkUploadPlatformMeta">Processed in batch</div>
                 </div>
               </div>
 
@@ -474,9 +701,9 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                 </div>
                 <div>
-                  <div class="stat-label">Analysis Success Rate</div>
-                  <div class="stat-value">100%</div>
-                  <div class="stat-meta">0 Failures</div>
+                  <div class="stat-label">Quality &amp; Dedup</div>
+                  <div class="stat-value" id="bulkDedupCount">0</div>
+                  <div class="stat-meta" id="bulkRejectedDupMeta">0 rejected, 0 duplicates removed</div>
                 </div>
               </div>
             </div>
@@ -486,16 +713,22 @@
               <div class="card-header" style="flex-wrap: wrap; gap: 14px;">
                 <div>
                   <h3 class="card-title">Batch Results Table</h3>
-                  <div class="card-subtitle">Search, filter, or export predictions from the batch inference pipeline</div>
+                  <div class="card-subtitle">Search, sort, filter, download individual PDF reports, or export predictions</div>
                 </div>
-                <div style="display: flex; gap: 10px; align-items: center;">
-                  <input type="text" id="bulkTableSearch" class="form-control" style="width: 200px;" placeholder="Search reviews..." oninput="filterBulkTable()">
-                  <select id="bulkFilterPrediction" class="form-control" style="width: 170px;" onchange="filterBulkTable()">
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                  <input type="text" id="bulkTableSearch" class="form-control" style="width: 190px;" placeholder="Search reviews..." oninput="filterBulkTable()">
+                  <select id="bulkFilterPrediction" class="form-control" style="width: 165px;" onchange="filterBulkTable()">
                     <option value="ALL">All Predictions</option>
                     <option value="Potentially Fake">Potentially Fake</option>
                     <option value="Potentially Genuine">Potentially Genuine</option>
                   </select>
-                  <button class="btn btn-primary btn-sm" onclick="exportBulkToCSV()">
+                  <select id="bulkSortSelect" class="form-control" style="width: 170px;" onchange="filterBulkTable()" aria-label="Sort batch reviews">
+                    <option value="default">Sort: Upload Order</option>
+                    <option value="rating_desc">Rating: High to Low</option>
+                    <option value="rating_asc">Rating: Low to High</option>
+                    <option value="fake_desc">Fake Risk: High to Low</option>
+                  </select>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="exportBulkToCSV()">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                     Download CSV
                   </button>
@@ -531,12 +764,542 @@
           </div>
         </section>
 
+        <!-- ================= TAB 3.2: MULTI-PLATFORM PRODUCT URL ANALYSIS ================= -->
+        <section class="tab-pane" id="pane-product-url">
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="card-title">Multi-Platform Product Review Analysis</h3>
+                <div class="card-subtitle">Paste any supported product URL to automatically detect the platform, extract accessible public reviews, and analyse them with ReviewShield's XGBoost + RoBERTa ensemble</div>
+              </div>
+              <span class="status-pill" id="detectedPlatformPill" style="background: var(--secondary-soft); border-color: #bfdbfe; color: var(--secondary);">
+                Auto-Detect Ready
+              </span>
+            </div>
+
+            <div class="platform-pills-bar" id="supportedPlatformsBar">
+              <span class="platform-pill" data-platform="amazon">Amazon</span>
+              <span class="platform-pill" data-platform="flipkart">Flipkart</span>
+              <span class="platform-pill" data-platform="ajio">AJIO (Upload Only)</span>
+              <span class="platform-pill" data-platform="myntra">Myntra (Upload Only)</span>
+              <span class="platform-pill" data-platform="mamaearth">Mamaearth (Upload Only)</span>
+              <span class="platform-pill" data-platform="ebay">eBay</span>
+              <span class="platform-pill" data-platform="walmart">Walmart</span>
+              <span class="platform-pill" data-platform="target">Target</span>
+              <span class="platform-pill" data-platform="bestbuy">Best Buy</span>
+              <span class="platform-pill" data-platform="newegg">Newegg</span>
+              <span class="platform-pill" data-platform="aliexpress">AliExpress</span>
+              <span class="platform-pill" data-platform="etsy">Etsy</span>
+              <span class="platform-pill" data-platform="steam">Steam</span>
+              <span class="platform-pill" data-platform="apple_app_store">Apple App Store</span>
+              <span class="platform-pill" data-platform="google_play">Google Play Store</span>
+              <span class="platform-pill" data-platform="wordpress_plugins">WordPress.org</span>
+              <span class="platform-pill" data-platform="trustpilot">Trustpilot</span>
+              <span class="platform-pill" data-platform="g2">G2</span>
+              <span class="platform-pill" data-platform="yelp">Yelp</span>
+              <span class="platform-pill" data-platform="google_places">Google Maps / Places</span>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label class="form-label" for="productUrlPlatformSelect">Platform Mode Selector</label>
+              <select id="productUrlPlatformSelect" class="form-control" style="max-width: 340px;" onchange="handleProductUrlPlatformSelectChange()">
+                <option value="auto">Auto-Detect from URL</option>
+                <option value="flipkart">Flipkart — URL Analysis Available</option>
+                <option value="amazon">Amazon — URL Analysis Available</option>
+                <option value="ajio">AJIO — Upload Only (CSV/XLSX)</option>
+                <option value="myntra">Myntra — Upload Only (CSV/XLSX)</option>
+                <option value="mamaearth">Mamaearth — Upload Only (CSV/XLSX)</option>
+                <option value="steam">Steam — API Available</option>
+                <option value="apple_app_store">Apple App Store — API Available</option>
+                <option value="wordpress">WordPress.org Plugins — API Available</option>
+                <option value="etsy">Etsy — API Available</option>
+                <option value="ebay">eBay — URL Analysis Available</option>
+                <option value="walmart">Walmart — URL Analysis Available</option>
+                <option value="target">Target — URL Analysis Available</option>
+                <option value="bestbuy">Best Buy — URL Analysis Available</option>
+                <option value="newegg">Newegg — URL Analysis Available</option>
+                <option value="aliexpress">AliExpress — URL Analysis Available</option>
+                <option value="google_play">Google Play Store — URL Analysis Available</option>
+                <option value="google_maps">Google Maps / Places — Transient Display Only</option>
+                <option value="trustpilot">Trustpilot — Upload Only (Safe-Mode)</option>
+                <option value="g2">G2 — Upload Only (Safe-Mode)</option>
+                <option value="yelp">Yelp — Upload Only (ML Gated)</option>
+              </select>
+            </div>
+
+            <div class="alert-banner warning" id="urlUploadOnlyNotice" style="display: none; margin-top: 0; margin-bottom: 14px;" role="status">
+              <div class="alert-banner-title" id="urlUploadOnlyTitle">Upload-Only Platform Selected</div>
+              <div class="alert-banner-message" id="urlUploadOnlyMessage">
+                Automated URL extraction is unavailable for this platform. Please upload an authorized CSV or XLSX review file instead.
+              </div>
+              <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-teal btn-sm" onclick="openUploadForSelectedUrlPlatform()">
+                  Upload CSV / XLSX Reviews &rarr;
+                </button>
+              </div>
+            </div>
+
+            <form id="amazonUrlForm" onsubmit="handleAmazonUrlSubmit(event)" novalidate>
+              <div class="form-group" style="margin-bottom: 12px;">
+                <label class="form-label" for="amazonProductUrlInput">Product / App / Business URL <span style="color:var(--fake-red)">*</span></label>
+                <div class="url-fetch-row">
+                  <input
+                    type="text"
+                    id="amazonProductUrlInput"
+                    class="form-control"
+                    placeholder="Paste URL from Amazon, Flipkart, eBay, Walmart, Target, Best Buy, Steam, App Store, Trustpilot..."
+                    autocomplete="off"
+                    oninput="updateDetectedPlatformPreview()"
+                  >
+                  <button type="submit" class="btn btn-primary" id="btnFetchAmazonReviews" style="white-space: nowrap;">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    Fetch Reviews
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="btnToggleCsvFallback" onclick="toggleUrlCsvFallback()" style="white-space: nowrap;">
+                    CSV Fallback
+                  </button>
+                </div>
+                <div style="font-size: 0.78rem; color: var(--text-dim); margin-top: 8px; line-height: 1.5;">
+                  Routes URLs to platform-specific extractors using permitted public access only. ReviewShield never bypasses login walls, CAPTCHAs, or anti-bot protections — if extraction is restricted or unavailable, use the <strong>CSV Fallback</strong> upload.
+                </div>
+              </div>
+            </form>
+
+            <div class="loading-container" id="amazonLoadingIndicator">
+              <div class="spinner"></div>
+              <div style="font-weight: 700; color: var(--text-main); margin-top: 12px;" id="amazonLoadingTitle">Detecting Platform &amp; Fetching Reviews...</div>
+              <div style="font-size: 0.85rem; color: var(--text-dim);">Extracting available reviews and running the XGBoost + RoBERTa ensemble pipeline...</div>
+            </div>
+
+            <div class="alert-banner" id="amazonErrorBanner" style="display: none;" role="alert">
+              <div class="alert-banner-title" id="amazonErrorTitle">Unable to Fetch Reviews</div>
+              <div class="alert-banner-message" id="amazonErrorMessage"></div>
+              <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" id="btnErrorCsvFallback" onclick="openUrlCsvFallback()">
+                  Upload CSV Reviews (Fallback)
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CSV Fallback Upload Card (Shown on demand or when extraction is unavailable) -->
+          <div class="card" id="urlCsvFallbackCard" style="display: none; margin-bottom: 24px; border-color: var(--amber-border);">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="card-title">CSV Review Upload Fallback</h3>
+                <div class="card-subtitle">When a platform blocks automated access or reviews are unavailable, upload a CSV of exported reviews to run the exact same XGBoost + RoBERTa pipeline</div>
+              </div>
+              <div style="display: flex; gap: 8px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="downloadSampleTemplate()">
+                  Download CSV Template
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleUrlCsvFallback(false)">
+                  Hide
+                </button>
+              </div>
+            </div>
+
+            <div class="upload-dropzone" id="urlCsvDropzone" onclick="document.getElementById('urlFallbackCsvInput').click()" style="padding: 28px 20px;">
+              <input type="file" id="urlFallbackCsvInput" accept=".csv, .xlsx, .xls" style="display: none;" onchange="handleUrlFallbackCsvSelected(event)">
+              <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              <div class="upload-title">Click or drag &amp; drop a CSV or Excel file of product reviews</div>
+              <div class="upload-hint">Supports CSV/XLSX/XLS columns such as <code>review_title</code>, <code>review_text</code>, <code>rating</code>, <code>review_date</code>, <code>reviewer_id</code>, <code>product_id</code></div>
+            </div>
+
+            <div class="loading-container" id="urlFallbackLoadingIndicator">
+              <div class="spinner"></div>
+              <div style="font-weight: 700; color: var(--text-main); margin-top: 12px;">Analysing CSV Fallback Reviews...</div>
+              <div style="font-size: 0.85rem; color: var(--text-dim);">Running XGBoost + RoBERTa inference pipeline...</div>
+            </div>
+          </div>
+
+          <div id="amazonResultsSection" style="display: none;">
+            <!-- Product Metadata & Overall Assessment -->
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
+                    <span class="platform-pill active" id="amazonPlatformBadge">Platform</span>
+                    <h3 class="card-title" id="amazonProductTitle" style="margin: 0;">Product Title</h3>
+                  </div>
+                  <div class="card-subtitle">
+                    Product ID: <code id="amazonProductAsin" style="font-weight: 600; color: var(--primary);"></code>
+                    &bull; Source: <span id="amazonProductDomain"></span>
+                    <span id="amazonSourceLinkWrap"> &bull; <a id="amazonSourceLink" href="#" target="_blank" rel="noopener noreferrer" style="color: var(--secondary); text-decoration: none;">Open Product Page &rarr;</a></span>
+                  </div>
+                </div>
+                <span class="verdict-badge" id="amazonOverallVerdictBadge">Summary</span>
+              </div>
+
+              <div class="prob-complement-bar" style="margin-top: 4px;">
+                <div class="prob-segment-fake" id="amazonProbFakeBar" style="width: 0%;"></div>
+                <div class="prob-segment-genuine" id="amazonProbGenuineBar" style="width: 0%;"></div>
+              </div>
+              <div class="prob-legend" style="margin-bottom: 12px;">
+                <span class="fake-leg" id="amazonProbFakeLegend">Potentially Fake: 0%</span>
+                <span class="genuine-leg" id="amazonProbGenuineLegend">Potentially Genuine: 0%</span>
+              </div>
+              <div class="disclaimer-box" style="margin-top: 0;" id="amazonOverallSummaryText"></div>
+              <div id="amazonGoogleAttributionBanner" style="display: none; margin-top: 12px; padding: 12px 14px; border-radius: 8px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; font-size: 0.84rem;"></div>
+            </div>
+
+            <!-- Summary Metric Cards -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+                </div>
+                <div>
+                  <div class="stat-label">Reviews Analysed</div>
+                  <div class="stat-value" id="amazonTotalReviews">0</div>
+                  <div class="stat-meta" id="amazonExtractedMeta">0 extracted from page</div>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon red">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                </div>
+                <div>
+                  <div class="stat-label">Potentially Fake</div>
+                  <div class="stat-value" id="amazonFakeCount" style="color:var(--fake-red);">0</div>
+                  <div class="stat-meta" id="amazonFakePct">0% of extracted</div>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <div>
+                  <div class="stat-label">Potentially Genuine</div>
+                  <div class="stat-value" id="amazonGenuineCount" style="color:var(--genuine-green);">0</div>
+                  <div class="stat-meta" id="amazonGenuinePct">0% of extracted</div>
+                </div>
+              </div>
+
+              <div class="stat-card">
+                <div class="stat-icon cyan">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                </div>
+                <div>
+                  <div class="stat-label">Avg Fake Risk</div>
+                  <div class="stat-value" id="amazonAvgFakePct">0%</div>
+                  <div class="stat-meta">Mean ensemble score</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Extracted Reviews Table -->
+            <div class="card">
+              <div class="card-header" style="flex-wrap: wrap; gap: 14px;">
+                <div>
+                  <h3 class="card-title">Extracted Product Reviews &amp; Classifications</h3>
+                  <div class="card-subtitle">Analysed via the ReviewShield 55% XGBoost + 45% RoBERTa ensemble pipeline (Threshold: 0.54)</div>
+                </div>
+                <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                  <input type="text" id="amazonTableSearch" class="form-control" style="width: 200px;" placeholder="Search reviews..." oninput="filterAmazonTable()">
+                  <select id="amazonFilterPrediction" class="form-control" style="width: 170px;" onchange="filterAmazonTable()">
+                    <option value="ALL">All Predictions</option>
+                    <option value="Potentially Fake">Potentially Fake</option>
+                    <option value="Potentially Genuine">Potentially Genuine</option>
+                  </select>
+                  <select id="amazonSortSelect" class="form-control" style="width: 165px;" onchange="filterAmazonTable()" aria-label="Sort product reviews">
+                    <option value="default">Sort: Default</option>
+                    <option value="rating_desc">Rating: High to Low</option>
+                    <option value="rating_asc">Rating: Low to High</option>
+                    <option value="fake_desc">Fake Risk: High to Low</option>
+                  </select>
+                  <button class="btn btn-primary btn-sm" onclick="exportAmazonToCSV()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download CSV
+                  </button>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table" id="amazonResultsTable">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Rating</th>
+                      <th>Review Content</th>
+                      <th>Date</th>
+                      <th>Fake Prob</th>
+                      <th>Genuine Prob</th>
+                      <th>Classification</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="amazonTableBody"></tbody>
+                </table>
+              </div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 0.85rem; color: var(--text-dim);">
+                <span id="amazonPaginationInfo">Showing 0 reviews</span>
+                <div style="display: flex; gap: 8px;">
+                  <button class="btn btn-secondary btn-sm" id="btnAmazonPrevPage" onclick="changeAmazonPage(-1)">Previous</button>
+                  <button class="btn btn-secondary btn-sm" id="btnAmazonNextPage" onclick="changeAmazonPage(1)">Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= TAB 3.3: REVIEW SOURCES MANAGER ================= -->
+        <section class="tab-pane" id="pane-review-sources">
+          <!-- Connector Status Overview -->
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="card-title">Review Sources &amp; Connector Readiness</h3>
+                <div class="card-subtitle">Monitor all 17 supported platforms, access methods, limitations, and credential readiness without exposing secrets</div>
+              </div>
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <select id="rsCategoryFilter" class="form-control" style="width: 170px;" onchange="renderReviewSourcesGrid()">
+                  <option value="ALL">All Categories (17)</option>
+                  <option value="shopping">Shopping</option>
+                  <option value="app_store">App Store / Software</option>
+                  <option value="business">Business Reviews</option>
+                </select>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnRefreshReviewSources" onclick="loadReviewSources(true)">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                  Refresh Status
+                </button>
+              </div>
+            </div>
+
+            <div class="disclaimer-box" style="margin-top: 0; margin-bottom: 18px;">
+              <strong>Readiness Notice:</strong>
+              Connector status checks verify local configuration and supported access modes only. Configured API credentials or public endpoints do not guarantee successful extraction when remote platforms enforce anti-bot protections, login walls, quotas, or CAPTCHA checks.
+            </div>
+
+            <div class="stats-grid" style="margin-bottom: 18px;">
+              <div class="stat-card">
+                <div class="stat-icon blue">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path></svg>
+                </div>
+                <div>
+                  <div class="stat-label">Supported Platforms</div>
+                  <div class="stat-value" id="rsTotalPlatformsCount">0</div>
+                  <div class="stat-meta">Registered review connectors</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon green">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                </div>
+                <div>
+                  <div class="stat-label">Configured</div>
+                  <div class="stat-value" id="rsConfiguredCount" style="color: var(--genuine-green);">0</div>
+                  <div class="stat-meta">Ready for permitted/API routing</div>
+                </div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                </div>
+                <div>
+                  <div class="stat-label">Not Configured</div>
+                  <div class="stat-value" id="rsNotConfiguredCount" style="color: var(--amber);">0</div>
+                  <div class="stat-meta">Missing required API credentials</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert-banner" id="rsLoadErrorBanner" style="display: none; margin-bottom: 16px;" role="alert">
+              <div class="alert-banner-title" id="rsLoadErrorTitle">Unable to Load Review Sources</div>
+              <div class="alert-banner-message" id="rsLoadErrorMessage"></div>
+            </div>
+
+            <div class="rs-platforms-grid" id="reviewSourcesGrid">
+              <div style="grid-column: 1 / -1; text-align: center; padding: 24px; color: var(--text-dim);">
+                Loading registered review sources...
+              </div>
+            </div>
+          </div>
+
+          <!-- URL Validation & Universal Extraction Interface -->
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h3 class="card-title">Universal URL Validation &amp; Extraction</h3>
+                <div class="card-subtitle">Validate a URL, extract normalized reviews with duplicate removal, and optionally score them via XGBoost + RoBERTa</div>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="goToCsvFallbackFromSources()">
+                Upload CSV Instead (Fallback)
+              </button>
+            </div>
+
+            <form id="reviewSourcesFetchForm" onsubmit="handleReviewSourceFetchSubmit(event)" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="rsUrlInput">Product / App / Business URL <span style="color:var(--fake-red)">*</span></label>
+                <div class="rs-form-controls">
+                  <input
+                    type="text"
+                    id="rsUrlInput"
+                    class="form-control"
+                    placeholder="https://www.amazon.com/dp/... or Steam, Target, Flipkart, Trustpilot, Yelp URL..."
+                    autocomplete="off"
+                  >
+                  <div style="display: flex; align-items: center; gap: 8px;">
+                    <label for="rsReviewLimit" style="font-size: 0.8rem; color: var(--text-muted); white-space: nowrap;">Limit:</label>
+                    <input
+                      type="number"
+                      id="rsReviewLimit"
+                      class="form-control"
+                      style="width: 110px;"
+                      min="1"
+                      max="1000"
+                      placeholder="All"
+                      title="Optional maximum number of normalized reviews to return (1-1000)"
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="rs-form-actions-row">
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--text-muted); cursor: pointer;">
+                  <input type="checkbox" id="rsAnalyzeCheckbox" style="accent-color: var(--primary); width: 16px; height: 16px;">
+                  <span>Analyze extracted reviews with XGBoost + RoBERTa ensemble</span>
+                </label>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <button type="button" class="btn btn-secondary" id="btnValidateRsUrl" onclick="handleValidateReviewSourceUrl()">
+                    Validate URL
+                  </button>
+                  <button type="submit" class="btn btn-primary" id="btnFetchRsReviews">
+                    Extract Reviews
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- URL Validation Output -->
+            <div class="rs-validation-box" id="rsValidationResult" style="display: none;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
+                <strong style="font-size: 0.92rem; color: var(--text-main);">URL Validation Result</strong>
+                <span class="rs-status-badge" id="rsValidationStatusBadge">STATUS</span>
+              </div>
+              <div class="rs-validation-grid" id="rsValidationDetails"></div>
+            </div>
+
+            <!-- Extraction Error / Restriction Banner -->
+            <div class="alert-banner" id="rsFetchErrorBanner" style="display: none;" role="alert">
+              <div class="alert-banner-title" id="rsFetchErrorTitle">Extraction Unavailable</div>
+              <div class="alert-banner-message" id="rsFetchErrorMessage"></div>
+              <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="goToCsvFallbackFromSources()">
+                  Use CSV Upload Fallback
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Extraction Output & Optional ML Predictions -->
+          <div id="rsFetchResultsSection" style="display: none;">
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px;">
+                    <span class="rs-status-badge" id="rsFetchResultStatusBadge">SUCCESS</span>
+                    <span class="platform-pill active" id="rsFetchPlatformBadge">Platform</span>
+                    <h3 class="card-title" id="rsFetchProductTitle" style="margin: 0;">Extracted Item</h3>
+                  </div>
+                  <div class="card-subtitle" id="rsFetchMetadataSubtitle"></div>
+                </div>
+                <span class="verdict-badge" id="rsFetchAnalysisVerdictBadge" style="display: none;">ML Summary</span>
+              </div>
+
+              <div class="stats-grid" style="margin-bottom: 16px;">
+                <div class="stat-card">
+                  <div class="stat-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path></svg>
+                  </div>
+                  <div>
+                    <div class="stat-label">Retrieved</div>
+                    <div class="stat-value" id="rsStatRetrieved">0</div>
+                    <div class="stat-meta">Raw source records</div>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                  </div>
+                  <div>
+                    <div class="stat-label">Normalized</div>
+                    <div class="stat-value" id="rsStatNormalized" style="color: var(--genuine-green);">0</div>
+                    <div class="stat-meta" id="rsStatReturnedMeta">0 returned</div>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                  </div>
+                  <div>
+                    <div class="stat-label">Duplicates Removed</div>
+                    <div class="stat-value" id="rsStatDuplicates" style="color: var(--amber);">0</div>
+                    <div class="stat-meta">Deduplicated by ID</div>
+                  </div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-icon cyan">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                  </div>
+                  <div>
+                    <div class="stat-label">Missing Fields</div>
+                    <div class="stat-value" id="rsStatMissingFieldsCount">0</div>
+                    <div class="stat-meta">Never fabricated</div>
+                  </div>
+                </div>
+              </div>
+
+              <div id="rsMlSummaryWrap" style="display: none; margin-bottom: 16px;">
+                <div class="prob-complement-bar">
+                  <div class="prob-segment-fake" id="rsMlFakeBar" style="width: 0%;"></div>
+                  <div class="prob-segment-genuine" id="rsMlGenuineBar" style="width: 0%;"></div>
+                </div>
+                <div class="prob-legend" style="margin-top: 6px;">
+                  <span class="fake-leg" id="rsMlFakeLegend">Potentially Fake: 0 (0%)</span>
+                  <span class="genuine-leg" id="rsMlGenuineLegend">Potentially Genuine: 0 (0%)</span>
+                </div>
+              </div>
+
+              <div id="rsLimitationsPanel" class="disclaimer-box" style="margin-top: 0;"></div>
+              <div id="rsGoogleAttributionBanner" style="display: none; margin-top: 12px; padding: 12px 14px; border-radius: 8px; border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a; font-size: 0.84rem;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header" style="flex-wrap: wrap; gap: 12px;">
+                <div>
+                  <h3 class="card-title">Normalized Extracted Reviews</h3>
+                  <div class="card-subtitle" id="rsReviewsTableSubtitle">Unified 15-field schema output with explicit missing metadata tracking</div>
+                </div>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table" id="rsReviewsTable">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Rating</th>
+                      <th>Reviewer</th>
+                      <th>Review Content</th>
+                      <th>Date</th>
+                      <th>ML Classification</th>
+                    </tr>
+                  </thead>
+                  <tbody id="rsReviewsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <!-- ================= TAB 3.5: PREDICTION HISTORY ================= -->
         <section class="tab-pane" id="pane-history">
           <div class="card" style="margin-bottom: 24px;">
             <div class="card-header" style="flex-wrap: wrap; gap: 14px;">
               <div>
-                <h3 class="card-title">Prediction Audit History</h3>
+                <h3 class="card-title">Prediction History &amp; Audit Trail</h3>
                 <div class="card-subtitle">Search, inspect, and re-download complete PDF audit reports for previously analysed reviews</div>
               </div>
               <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
@@ -1008,6 +1771,50 @@
           </details>
         </section>
 
+        <!-- ================= TAB 7: SETTINGS & WORKSPACE PREFERENCES ================= -->
+        <section class="tab-pane" id="pane-settings">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">ReviewShield Workspace &amp; Policy Settings</h3>
+                <div class="card-subtitle">Appearance preferences, upload defaults, and protected ML engine &amp; safety policy status</div>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+              <div style="background: var(--bg-card-inner); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px;">
+                <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Appearance &amp; Accessibility</h4>
+                <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                  Switch between the clean light theme and high-contrast dark analytics mode. Focus indicators and semantic landmarks remain active across both modes.
+                </p>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleTheme()">
+                  Switch Light / Dark Theme
+                </button>
+              </div>
+
+              <div style="background: var(--bg-card-inner); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px;">
+                <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Protected ML Ensemble</h4>
+                <ul style="font-size: 0.82rem; color: var(--text-muted); margin-left: 16px; line-height: 1.6;">
+                  <li>Primary Ensemble: <code>55% XGBoost + 45% RoBERTa</code></li>
+                  <li>Classification Threshold: <code>0.54</code></li>
+                  <li>Missing reviewer history &amp; dates: Never fabricated</li>
+                  <li>Cost Guard: Zero paid third-party extraction added</li>
+                </ul>
+              </div>
+
+              <div style="background: var(--bg-card-inner); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 18px;">
+                <h4 style="font-size: 0.95rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px;">Platform Connectors &amp; Safe-Mode</h4>
+                <p style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 14px;">
+                  Inspect all 20 registered platform connectors, read-only configuration readiness, and upload-only platform explanations.
+                </p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="switchTab('review-sources')">
+                  Open Platform Integrations &rarr;
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
       </div>
     </main>
   </div>
@@ -1070,6 +1877,18 @@
         <label class="form-label">Product ID / ASIN Column (Optional)</label>
         <select id="mapProductId" class="form-control"></select>
       </div>
+      <div class="form-group">
+        <label class="form-label">Reviewer Name Column (Optional)</label>
+        <select id="mapReviewerName" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Verified Purchase Column (Optional)</label>
+        <select id="mapVerifiedPurchase" class="form-control"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Helpful Votes Column (Optional)</label>
+        <select id="mapHelpfulVotes" class="form-control"></select>
+      </div>
 
       <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
         <button class="btn btn-secondary" onclick="closeColumnModal()">Cancel</button>
@@ -1080,6 +1899,6 @@
 
   <!-- Scripts -->
   <script src="/static/js/chart.min.js"></script>
-  <script src="/static/js/app.js"></script>
+  <script src="/static/js/app.js?v=5"></script>
 </body>
 </html>

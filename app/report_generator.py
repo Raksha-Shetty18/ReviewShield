@@ -3,6 +3,14 @@ import io
 import json
 from datetime import datetime
 from typing import Dict, Any, Optional
+from xml.sax.saxutils import escape as xml_escape
+
+
+def _safe_xml(value: Any, fallback: str = "") -> str:
+    text = fallback if value is None else str(value)
+    if not text and fallback:
+        text = fallback
+    return xml_escape(text)
 
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
@@ -158,17 +166,26 @@ def build_pdf_report(record: Dict[str, Any]) -> io.BytesIO:
     
     # Parse record fields
     pred_id = record.get("prediction_id") or f"PRED_{record.get('id', 'N/A')}"
+    safe_pred_id = _safe_xml(pred_id)
     report_id = f"RPT_{pred_id.replace('PRED_', '')}"
+    safe_report_id = _safe_xml(report_id)
     analysis_time = record.get("analysis_timestamp") or datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
     generation_time = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
-    
-    pred_verdict = record.get("ensemble_prediction", "Potentially Fake")
+
+    pred_verdict = str(record.get("ensemble_prediction") or "Potentially Fake")
+    safe_pred_verdict = _safe_xml(pred_verdict)
     is_fake = "Fake" in pred_verdict
     badge_bg = colors.HexColor("#FEE2E2") if is_fake else colors.HexColor("#DCFCE7")
     badge_fg = colors.HexColor("#B91C1C") if is_fake else colors.HexColor("#15803D")
-    
-    fake_prob = float(record.get("ensemble_fake_prob") or 0.5)
-    genuine_prob = float(record.get("ensemble_genuine_prob") or (1.0 - fake_prob))
+
+    try:
+        fake_prob = float(record.get("ensemble_fake_prob")) if record.get("ensemble_fake_prob") is not None else 0.5
+    except (TypeError, ValueError):
+        fake_prob = 0.5
+    try:
+        genuine_prob = float(record.get("ensemble_genuine_prob")) if record.get("ensemble_genuine_prob") is not None else (1.0 - fake_prob)
+    except (TypeError, ValueError):
+        genuine_prob = 1.0 - fake_prob
     
     # -------------------------------------------------------------------------
     # HEADER BANNER (Title & Logo representation)
@@ -176,7 +193,7 @@ def build_pdf_report(record: Dict[str, Any]) -> io.BytesIO:
     header_data = [
         [
             Paragraph("<b>ReviewShield™</b><br/><font size=9 color='#0D9488'>AI-Powered Fake Review Intelligence System</font>", title_style),
-            Paragraph(f"<b>OFFICIAL AUDIT REPORT</b><br/><font size=8 color='#64748B'>Report ID: {report_id}<br/>Date: {analysis_time[:10]}</font>", ParagraphStyle('HRight', parent=styles['Normal'], alignment=2))
+            Paragraph(f"<b>OFFICIAL AUDIT REPORT</b><br/><font size=8 color='#64748B'>Report ID: {safe_report_id}<br/>Date: {_safe_xml(str(analysis_time)[:10])}</font>", ParagraphStyle('HRight', parent=styles['Normal'], alignment=2))
         ]
     ]
     header_table = Table(header_data, colWidths=[3.5 * inch, 3.5 * inch])
@@ -191,24 +208,34 @@ def build_pdf_report(record: Dict[str, Any]) -> io.BytesIO:
     # SECTION 1: REPORT INFORMATION
     # -------------------------------------------------------------------------
     story.append(Paragraph("SECTION 1: REPORT & AUDIT IDENTIFICATION", section_h1))
+    raw_source = str(record.get("source") or "single").strip()
+    if raw_source.lower() == "amazon_url":
+        source_display = "Amazon URL"
+    elif raw_source.lower().startswith("url_"):
+        source_display = f"{raw_source[4:].replace('_', ' ').title()} URL"
+    elif raw_source.lower().startswith("csv_"):
+        source_display = f"{raw_source[4:].replace('_', ' ').title()} CSV/XLSX Upload"
+    else:
+        source_display = raw_source.capitalize()
+
     meta_info = [
         [
             Paragraph("<b>Prediction ID:</b>", table_cell_bold),
-            Paragraph(pred_id, table_cell),
+            Paragraph(safe_pred_id, table_cell),
             Paragraph("<b>Audit Date/Time:</b>", table_cell_bold),
-            Paragraph(str(analysis_time), table_cell)
+            Paragraph(_safe_xml(str(analysis_time)), table_cell)
         ],
         [
             Paragraph("<b>Report ID:</b>", table_cell_bold),
-            Paragraph(report_id, table_cell),
+            Paragraph(safe_report_id, table_cell),
             Paragraph("<b>Report Generated:</b>", table_cell_bold),
-            Paragraph(generation_time, table_cell)
+            Paragraph(_safe_xml(generation_time), table_cell)
         ],
         [
             Paragraph("<b>Ensemble Version:</b>", table_cell_bold),
-            Paragraph(record.get("model_version") or "v2.0-ensemble-55-45", table_cell),
+            Paragraph(_safe_xml(record.get("model_version") or "v2.0-ensemble-55-45"), table_cell),
             Paragraph("<b>Batch / Source:</b>", table_cell_bold),
-            Paragraph(f"{record.get('source', 'single').capitalize()} (Batch: {record.get('batch_id') or 'N/A'})", table_cell)
+            Paragraph(f"{_safe_xml(source_display)} (Batch: {_safe_xml(record.get('batch_id') or 'N/A')})", table_cell)
         ]
     ]
     t_meta = Table(meta_info, colWidths=[1.4 * inch, 2.1 * inch, 1.4 * inch, 2.1 * inch])
@@ -227,25 +254,37 @@ def build_pdf_report(record: Dict[str, Any]) -> io.BytesIO:
     # SECTION 2: SUBMITTED REVIEW
     # -------------------------------------------------------------------------
     story.append(Paragraph("SECTION 2: SUBMITTED REVIEW CONTENT & CONTEXT", section_h1))
-    rating_val = record.get("rating", 5.0)
-    stars_str = "★" * int(rating_val) + "☆" * (5 - int(rating_val))
+    raw_rating = record.get("rating")
+    rating_val: Optional[float] = None
+    rating_display = "N/A"
+    if raw_rating is not None and str(raw_rating).strip() != "":
+        try:
+            parsed_rating = float(raw_rating)
+            if parsed_rating == parsed_rating:
+                rating_val = parsed_rating
+                clamped_stars = max(0, min(5, int(round(rating_val))))
+                stars_str = "★" * clamped_stars + "☆" * (5 - clamped_stars)
+                rating_display = f"{stars_str} ({rating_val} / 5.0)"
+        except (TypeError, ValueError):
+            rating_val = None
+            rating_display = "N/A"
     
     review_details = [
         [
             Paragraph("<b>Review Title:</b>", table_cell_bold),
-            Paragraph(record.get("review_title") or "(No title provided)", table_cell),
+            Paragraph(_safe_xml(record.get("review_title") or "(No title provided)"), table_cell),
             Paragraph("<b>Rating:</b>", table_cell_bold),
-            Paragraph(f"{stars_str} ({rating_val} / 5.0)", table_cell_bold)
+            Paragraph(rating_display, table_cell_bold)
         ],
         [
             Paragraph("<b>Reviewer ID:</b>", table_cell_bold),
-            Paragraph(record.get("reviewer_id") or "Unprovided / Anonymous", table_cell),
+            Paragraph(_safe_xml(record.get("reviewer_id") or "Unprovided / Anonymous"), table_cell),
             Paragraph("<b>Product ASIN/ID:</b>", table_cell_bold),
-            Paragraph(record.get("product_id") or "Unprovided", table_cell)
+            Paragraph(_safe_xml(record.get("product_id") or "Unprovided"), table_cell)
         ],
         [
             Paragraph("<b>Submission Date:</b>", table_cell_bold),
-            Paragraph(str(record.get("review_date") or "N/A"), table_cell),
+            Paragraph(_safe_xml(str(record.get("review_date") or "N/A")), table_cell),
             Paragraph("<b>Account History:</b>", table_cell_bold),
             Paragraph("Linked in Database" if record.get("has_reviewer_history") else "Unobserved (Imputed)", table_cell)
         ]
@@ -262,10 +301,25 @@ def build_pdf_report(record: Dict[str, Any]) -> io.BytesIO:
     story.append(t_rev)
     story.append(Spacer(1, 4))
     
-    # Review Text Box
-    raw_text = record.get("review_text") or "No text content submitted."
+    # Review Text Box (chunk very long text across rows so ReportLab paginates safely)
+    raw_text_val = (record.get("review_text") or "").strip()
+    if raw_text_val:
+        raw_text = raw_text_val
+    elif (record.get("review_title") or "").strip():
+        raw_text = "Title-only review (no body text submitted)."
+    else:
+        raw_text = "No text content submitted."
+
+    chunk_size = 1200
+    text_chunks = [raw_text[i:i + chunk_size] for i in range(0, len(raw_text), chunk_size)] or [raw_text]
+    text_rows = []
+    for idx_c, chunk in enumerate(text_chunks):
+        safe_chunk = _safe_xml(chunk).replace("\n", "<br/>")
+        prefix = "<b>Full Review Text:</b><br/>" if idx_c == 0 else ""
+        text_rows.append([Paragraph(prefix + safe_chunk, review_quote)])
+
     text_box = Table(
-        [[Paragraph("<b>Full Review Text:</b><br/>" + raw_text, review_quote)]],
+        text_rows,
         colWidths=[7.0 * inch]
     )
     text_box.setStyle(TableStyle([
@@ -286,7 +340,7 @@ def build_pdf_report(record: Dict[str, Any]) -> io.BytesIO:
     
     verdict_card = [
         [
-            Paragraph(f"<font size=14 color='{badge_fg.hexval()}'><b>VERDICT: {pred_verdict.upper()}</b></font><br/>"
+            Paragraph(f"<font size=14 color='{badge_fg.hexval()}'><b>VERDICT: {safe_pred_verdict.upper()}</b></font><br/>"
                       f"<font size=8 color='#475569'>Primary Decision Rule: 55% Tuned XGBoost + 45% Fine-Tuned RoBERTa (Threshold: 0.540)</font>",
                       ParagraphStyle('VCell', parent=styles['Normal'], leading=16)),
             Paragraph(f"<b>Fake Risk Probability:</b> <font color='{badge_fg.hexval()}'><b>{fake_prob * 100:.2f}%</b></font><br/>"
@@ -396,26 +450,38 @@ def build_pdf_report(record: Dict[str, Any]) -> io.BytesIO:
     ]
     
     if expl_data and isinstance(expl_data, dict):
-        text_f = expl_data.get("textual_factors", [])
-        beh_f = expl_data.get("behavioural_factors", [])
-        temp_f = expl_data.get("temporal_factors", [])
+        text_f = expl_data.get("textual_factors") or []
+        beh_f = expl_data.get("behavioural_factors") or []
+        temp_f = expl_data.get("temporal_factors") or []
         
         all_factors = (text_f + beh_f + temp_f)[:6]  # top 6
         for f in all_factors:
-            inf = f.get("influence", "Neutral")
+            if not isinstance(f, dict):
+                continue
+            inf = str(f.get("influence") or "Neutral")
             inf_color = "#DC2626" if "Increases" in inf else ("#16A34A" if "Decreases" in inf else "#64748B")
+            try:
+                shap_num = float(f.get("shap_value") if f.get("shap_value") is not None else 0.0)
+            except (TypeError, ValueError):
+                shap_num = 0.0
             xai_rows.append([
-                Paragraph(f.get("factor", "Signal"), table_cell_bold),
-                Paragraph(str(f.get("actual_value", "N/A")), table_cell),
-                Paragraph(f"<font color='{inf_color}'><b>{f.get('shap_value', 0.0):+.3f}</b> ({inf})</font>", table_cell),
-                Paragraph(f.get("explanation", "Standard feature behavior."), table_cell)
+                Paragraph(_safe_xml(f.get("factor") or "Signal"), table_cell_bold),
+                Paragraph(_safe_xml(f.get("actual_value") if f.get("actual_value") is not None else "N/A"), table_cell),
+                Paragraph(f"<font color='{inf_color}'><b>{shap_num:+.3f}</b> ({_safe_xml(inf)})</font>", table_cell),
+                Paragraph(_safe_xml(f.get("explanation") or "Standard feature behavior."), table_cell)
             ])
-    else:
+    if len(xai_rows) == 1:
         # Fallback standard explanation based on available fields
+        if rating_val is not None:
+            rating_metric = f"{rating_val} Stars"
+            rating_inf = "<font color='#DC2626'>Increases fake score</font>" if rating_val in [1.0, 5.0] else "<font color='#16A34A'>Decreases fake score</font>"
+        else:
+            rating_metric = "N/A (Unavailable)"
+            rating_inf = "<font color='#64748B'>Neutral</font>"
         xai_rows.append([
             Paragraph("Rating Polarity", table_cell_bold),
-            Paragraph(f"{rating_val} Stars", table_cell),
-            Paragraph("<font color='#DC2626'>Increases fake score</font>" if rating_val in [1.0, 5.0] else "<font color='#16A34A'>Decreases fake score</font>", table_cell),
+            Paragraph(rating_metric, table_cell),
+            Paragraph(rating_inf, table_cell),
             Paragraph("Polarized review ratings are frequently associated with promotional campaigns or smear attempts.", table_cell)
         ])
         xai_rows.append([
@@ -461,7 +527,12 @@ def build_pdf_report(record: Dict[str, Any]) -> io.BytesIO:
         ],
         [
             Paragraph("Review Rating Distribution", table_cell_bold),
-            Paragraph(f"{rating_val} Stars ({'Extreme 1★/5★' if rating_val in [1.0, 5.0] else 'Moderate 2-4★'})", table_cell),
+            Paragraph(
+                f"{rating_val} Stars ({'Extreme 1★/5★' if rating_val in [1.0, 5.0] else 'Moderate 2-4★'})"
+                if rating_val is not None
+                else "N/A (Rating unavailable)",
+                table_cell,
+            ),
             Paragraph("92.1% of fraudulent reviews in training data exhibited extreme polarized ratings (1 or 5 stars).", table_cell)
         ],
         [
@@ -514,12 +585,14 @@ def build_pdf_report(record: Dict[str, Any]) -> io.BytesIO:
     # SECTION 8: FINAL SUMMARY & CONCLUSION
     # -------------------------------------------------------------------------
     story.append(Paragraph("SECTION 8: EXECUTIVE SUMMARY & AUDIT CONCLUSION", section_h1))
+    xgb_summary = f"{xgb_f * 100:.1f}%" if xgb_f is not None else "N/A"
+    rob_summary = f"{roberta_f * 100:.1f}%" if roberta_f is not None else "N/A"
     summary_text = (
         f"The submitted review was processed through ReviewShield's dual-stream architecture. "
         f"The primary ensemble computed a fake risk probability of <b>{fake_prob * 100:.2f}%</b> and a genuine probability of <b>{genuine_prob * 100:.2f}%</b>. "
-        f"Based on the validated 0.540 classification threshold, the review is categorized as <b>{pred_verdict.upper()}</b>. "
-        f"The tuned XGBoost component assigned a {xgb_f * 100:.1f}% risk score and the deep RoBERTa language model assigned a {roberta_f * 100:.1f}% risk score. "
-        f"This audit is logged in the permanent SQLite database under Prediction ID <code>{pred_id}</code>."
+        f"Based on the validated 0.540 classification threshold, the review is categorized as <b>{safe_pred_verdict.upper()}</b>. "
+        f"The tuned XGBoost component assigned a {xgb_summary} risk score and the deep RoBERTa language model assigned a {rob_summary} risk score. "
+        f"This audit is logged in the permanent SQLite database under Prediction ID <code>{safe_pred_id}</code>."
     )
     story.append(Paragraph(summary_text, body_text))
 
